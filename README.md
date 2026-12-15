@@ -1,3 +1,18 @@
+# P-MIA
+P-MIA: A Profiled-Based Membership Inference Attack on Cognitive Diagnosis Models
+
+# Citation
+We now have a paper you can cite for P-MIA:
+@article{Zou_Shah_Chen_Liang_Hou_Liu_2026,
+      title={P-MIA: A Profile-Based Membership Inference Attack on Cognitive Diagnosis Models}, volume={3}, 
+      author={Zou, Zhenlong and Shah, Himat and Chen, Liping and Liang, Qianru and Hou, Mingliang and Liu, Mujie}, 
+      journal={Journal of Artificial Intelligence Research},
+      volume={3},
+      number={1},
+      pages={19–34},
+      year={2026}
+}
+
 # 环境配置
 conda 环境
 ```
