@@ -1,0 +1,2743 @@
+--- [Thu Jul 24 12:17:01 CST 2025] 初始化实验结果文件: final_experiment_summary.txt ---
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --importance_method=layer_wise --enable_unlearning=1 --unlearn_ratio=0.1 --ssd_alpha=1.3 --ssd_lambda=0.1 --ssd_beta=0.1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7828
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math1/test_expect_nm_forget.csv 加载 9000 条记录。
+
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 40/141 [00:00<00:00, 398.36it/s]
+Eval:  57%|█████▋    | 80/141 [00:00<00:00, 399.10it/s]
+Eval:  85%|████████▌ | 120/141 [00:00<00:00, 398.89it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 399.08it/s]
+
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 40/141 [00:00<00:00, 398.16it/s]
+Eval:  57%|█████▋    | 80/141 [00:00<00:00, 398.24it/s]
+Eval:  85%|████████▌ | 120/141 [00:00<00:00, 398.46it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 398.42it/s]
+
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 40/141 [00:00<00:00, 397.58it/s]
+Eval:  57%|█████▋    | 80/141 [00:00<00:00, 398.10it/s]
+Eval:  85%|████████▌ | 120/141 [00:00<00:00, 397.82it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 397.85it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:18:02] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7828
+[Utility Check] Accuracy on Retain Set: 0.7126
+[Utility Check] RMSE on Retain Set: 0.4333
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7025, AUC: 0.7731, Mean Score: 0.4902
+         Mean Score (正例): 0.6473, Mean Score (负例): 0.3337
+[[原始模型] - MLP] ACC: 0.8955, AUC: 0.9346, Mean Score: 0.4930
+         Mean Score (正例): 0.8393, Mean Score (负例): 0.1480
+[[原始模型] - CDM-Attacker] ACC: 0.8943, AUC: 0.9333, Mean Score: 0.4919
+         Mean Score (正例): 0.8318, Mean Score (负例): 0.1534
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4889, AUC: 0.4902, Mean Score: 0.5862
+         Mean Score (正例): 0.5807, Mean Score (负例): 0.5917
+[[重训练模型] - MLP] ACC: 0.4920, AUC: 0.4810, Mean Score: 0.1819
+         Mean Score (正例): 0.1765, Mean Score (负例): 0.1872
+[[重训练模型] - CDM-Attacker] ACC: 0.4963, AUC: 0.4868, Mean Score: 0.1824
+         Mean Score (正例): 0.1775, Mean Score (负例): 0.1872
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5513, AUC: 0.5747, Mean Score: 0.3800
+         Mean Score (正例): 0.4265, Mean Score (负例): 0.3337
+[[遗忘模型] - MLP] ACC: 0.6452, AUC: 0.4785, Mean Score: 0.2588
+         Mean Score (正例): 0.3701, Mean Score (负例): 0.1480
+[[遗忘模型] - CDM-Attacker] ACC: 0.6460, AUC: 0.5510, Mean Score: 0.2705
+         Mean Score (正例): 0.3881, Mean Score (负例): 0.1534
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    21.7413 seconds
+Unlearning Time (T_unlearn):    5.5062 seconds (Method: layer_wise)
+
+Efficiency (Time Reduction Rate): 74.67%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 74.67% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --importance_method=layer_wise --enable_unlearning=1 --unlearn_ratio=0.05 --ssd_alpha=1.3 --ssd_lambda=0.1 --ssd_beta=0.02
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7869
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math1/test_expect_nm_forget.csv 加载 10918 条记录。
+
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  22%|██▏       | 38/171 [00:00<00:00, 378.65it/s]
+Eval:  45%|████▌     | 77/171 [00:00<00:00, 383.90it/s]
+Eval:  68%|██████▊   | 116/171 [00:00<00:00, 385.84it/s]
+Eval:  91%|█████████ | 155/171 [00:00<00:00, 386.06it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 385.65it/s]
+
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  23%|██▎       | 39/171 [00:00<00:00, 379.26it/s]
+Eval:  46%|████▌     | 78/171 [00:00<00:00, 382.09it/s]
+Eval:  68%|██████▊   | 117/171 [00:00<00:00, 385.17it/s]
+Eval:  91%|█████████ | 156/171 [00:00<00:00, 379.98it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 381.32it/s]
+
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  23%|██▎       | 39/171 [00:00<00:00, 387.67it/s]
+Eval:  46%|████▌     | 78/171 [00:00<00:00, 386.87it/s]
+Eval:  68%|██████▊   | 117/171 [00:00<00:00, 387.60it/s]
+Eval:  91%|█████████ | 156/171 [00:00<00:00, 388.11it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 387.58it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:19:17] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7869
+[Utility Check] Accuracy on Retain Set: 0.7138
+[Utility Check] RMSE on Retain Set: 0.4306
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7146, AUC: 0.7826, Mean Score: 0.4938
+         Mean Score (正例): 0.6568, Mean Score (负例): 0.3327
+[[原始模型] - MLP] ACC: 0.8974, AUC: 0.9347, Mean Score: 0.4889
+         Mean Score (正例): 0.8430, Mean Score (负例): 0.1392
+[[原始模型] - CDM-Attacker] ACC: 0.8911, AUC: 0.9398, Mean Score: 0.4960
+         Mean Score (正例): 0.8389, Mean Score (负例): 0.1573
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4774, AUC: 0.4878, Mean Score: 0.6192
+         Mean Score (正例): 0.6114, Mean Score (负例): 0.6270
+[[重训练模型] - MLP] ACC: 0.5132, AUC: 0.5313, Mean Score: 0.1437
+         Mean Score (正例): 0.1548, Mean Score (负例): 0.1327
+[[重训练模型] - CDM-Attacker] ACC: 0.5132, AUC: 0.5450, Mean Score: 0.1611
+         Mean Score (正例): 0.1714, Mean Score (负例): 0.1509
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5350, AUC: 0.5121, Mean Score: 0.3516
+         Mean Score (正例): 0.3708, Mean Score (负例): 0.3327
+[[遗忘模型] - MLP] ACC: 0.5949, AUC: 0.4516, Mean Score: 0.2090
+         Mean Score (正例): 0.2797, Mean Score (负例): 0.1392
+[[遗忘模型] - CDM-Attacker] ACC: 0.5902, AUC: 0.4472, Mean Score: 0.2231
+         Mean Score (正例): 0.2898, Mean Score (负例): 0.1573
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    25.6072 seconds
+Unlearning Time (T_unlearn):    6.0314 seconds (Method: layer_wise)
+
+Efficiency (Time Reduction Rate): 76.45%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 76.45% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --importance_method=layer_wise --enable_unlearning=1 --unlearn_ratio=0.01 --ssd_alpha=5.0 --ssd_lambda=0.5 --ssd_beta=0.5
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7883
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math1/test_expect_nm_forget.csv 加载 12463 条记录。
+
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 397.05it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 396.40it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 396.67it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 396.66it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 396.91it/s]
+
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 396.94it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 396.96it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 397.02it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 397.09it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 397.29it/s]
+
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 397.58it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 372.86it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 380.59it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 386.75it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 386.77it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:20:36] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7883
+[Utility Check] Accuracy on Retain Set: 0.7164
+[Utility Check] RMSE on Retain Set: 0.4304
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6260, AUC: 0.6574, Mean Score: 0.4747
+         Mean Score (正例): 0.5743, Mean Score (负例): 0.3752
+[[原始模型] - MLP] ACC: 0.9331, AUC: 0.9526, Mean Score: 0.5178
+         Mean Score (正例): 0.8828, Mean Score (负例): 0.1528
+[[原始模型] - CDM-Attacker] ACC: 0.9094, AUC: 0.9407, Mean Score: 0.5924
+         Mean Score (正例): 0.7448, Mean Score (负例): 0.4399
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.4743, Mean Score: 0.4504
+         Mean Score (正例): 0.4409, Mean Score (负例): 0.4598
+[[重训练模型] - MLP] ACC: 0.4843, AUC: 0.5190, Mean Score: 0.1566
+         Mean Score (正例): 0.1565, Mean Score (负例): 0.1566
+[[重训练模型] - CDM-Attacker] ACC: 0.5118, AUC: 0.5029, Mean Score: 0.4376
+         Mean Score (正例): 0.4380, Mean Score (负例): 0.4373
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5512, AUC: 0.5203, Mean Score: 0.3994
+         Mean Score (正例): 0.4237, Mean Score (负例): 0.3752
+[[遗忘模型] - MLP] ACC: 0.6575, AUC: 0.5071, Mean Score: 0.2604
+         Mean Score (正例): 0.3681, Mean Score (负例): 0.1528
+[[遗忘模型] - CDM-Attacker] ACC: 0.6339, AUC: 0.5630, Mean Score: 0.4803
+         Mean Score (正例): 0.5207, Mean Score (负例): 0.4399
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    24.1172 seconds
+Unlearning Time (T_unlearn):    6.2666 seconds (Method: layer_wise)
+
+Efficiency (Time Reduction Rate): 74.02%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 74.02% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --importance_method=layer_wise --enable_unlearning=1 --unlearn_ratio=0.1 --ssd_alpha=1.3 --ssd_lambda=0.1 --ssd_beta=0.3
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7946
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math2/test_expect_nm_forget.csv 加载 8865 条记录。
+
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  57%|█████▋    | 20/35 [00:00<00:00, 190.58it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 191.74it/s]
+
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  57%|█████▋    | 20/35 [00:00<00:00, 190.31it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 191.78it/s]
+
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  57%|█████▋    | 20/35 [00:00<00:00, 190.86it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 192.00it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:22:04] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7946
+[Utility Check] Accuracy on Retain Set: 0.7169
+[Utility Check] RMSE on Retain Set: 0.4299
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5686, AUC: 0.6030, Mean Score: 0.4915
+         Mean Score (正例): 0.5378, Mean Score (负例): 0.4450
+[[原始模型] - MLP] ACC: 0.7522, AUC: 0.7899, Mean Score: 0.5076
+         Mean Score (正例): 0.6653, Mean Score (负例): 0.3496
+[[原始模型] - CDM-Attacker] ACC: 0.7498, AUC: 0.7884, Mean Score: 0.5231
+         Mean Score (正例): 0.6687, Mean Score (负例): 0.3772
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.5069, Mean Score: 0.4392
+         Mean Score (正例): 0.4398, Mean Score (负例): 0.4385
+[[重训练模型] - MLP] ACC: 0.5035, AUC: 0.5047, Mean Score: 0.3443
+         Mean Score (正例): 0.3448, Mean Score (负例): 0.3438
+[[重训练模型] - CDM-Attacker] ACC: 0.5051, AUC: 0.4994, Mean Score: 0.3658
+         Mean Score (正例): 0.3656, Mean Score (负例): 0.3661
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5031, AUC: 0.5125, Mean Score: 0.4569
+         Mean Score (正例): 0.4688, Mean Score (负例): 0.4450
+[[遗忘模型] - MLP] ACC: 0.5878, AUC: 0.4887, Mean Score: 0.3962
+         Mean Score (正例): 0.4428, Mean Score (负例): 0.3496
+[[遗忘模型] - CDM-Attacker] ACC: 0.5808, AUC: 0.4865, Mean Score: 0.4221
+         Mean Score (正例): 0.4670, Mean Score (负例): 0.3772
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    34.7507 seconds
+Unlearning Time (T_unlearn):    2.5917 seconds (Method: layer_wise)
+
+Efficiency (Time Reduction Rate): 92.54%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 92.54% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --importance_method=layer_wise --enable_unlearning=1 --unlearn_ratio=0.05 --ssd_alpha=2.0 --ssd_lambda=0.5 --ssd_beta=0.5
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7984
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math2/test_expect_nm_forget.csv 加载 10774 条记录。
+
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  47%|████▋     | 20/43 [00:00<00:00, 192.45it/s]
+Eval:  93%|█████████▎| 40/43 [00:00<00:00, 192.41it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 195.08it/s]
+
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  47%|████▋     | 20/43 [00:00<00:00, 191.71it/s]
+Eval:  93%|█████████▎| 40/43 [00:00<00:00, 192.16it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 194.73it/s]
+
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  47%|████▋     | 20/43 [00:00<00:00, 192.46it/s]
+Eval:  93%|█████████▎| 40/43 [00:00<00:00, 192.37it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 195.08it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:23:51] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7984
+[Utility Check] Accuracy on Retain Set: 0.7180
+[Utility Check] RMSE on Retain Set: 0.4279
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5657, AUC: 0.5984, Mean Score: 0.5063
+         Mean Score (正例): 0.5495, Mean Score (负例): 0.4635
+[[原始模型] - MLP] ACC: 0.7443, AUC: 0.8027, Mean Score: 0.5086
+         Mean Score (正例): 0.6679, Mean Score (负例): 0.3510
+[[原始模型] - CDM-Attacker] ACC: 0.7608, AUC: 0.8161, Mean Score: 0.5104
+         Mean Score (正例): 0.6561, Mean Score (负例): 0.3663
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5067, AUC: 0.5027, Mean Score: 0.4823
+         Mean Score (正例): 0.4835, Mean Score (负例): 0.4810
+[[重训练模型] - MLP] ACC: 0.5224, AUC: 0.5361, Mean Score: 0.3494
+         Mean Score (正例): 0.3630, Mean Score (负例): 0.3360
+[[重训练模型] - CDM-Attacker] ACC: 0.5216, AUC: 0.5432, Mean Score: 0.3741
+         Mean Score (正例): 0.3855, Mean Score (负例): 0.3629
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.4713, AUC: 0.4472, Mean Score: 0.4464
+         Mean Score (正例): 0.4290, Mean Score (负例): 0.4635
+[[遗忘模型] - MLP] ACC: 0.5578, AUC: 0.4930, Mean Score: 0.3850
+         Mean Score (正例): 0.4194, Mean Score (负例): 0.3510
+[[遗忘模型] - CDM-Attacker] ACC: 0.5641, AUC: 0.4414, Mean Score: 0.3984
+         Mean Score (正例): 0.4310, Mean Score (负例): 0.3663
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    41.9172 seconds
+Unlearning Time (T_unlearn):    2.5250 seconds (Method: layer_wise)
+
+Efficiency (Time Reduction Rate): 93.98%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 93.98% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --importance_method=layer_wise --enable_unlearning=1 --unlearn_ratio=0.01 --ssd_alpha=5.0 --ssd_lambda=0.8 --ssd_beta=0.3
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7980
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math2/test_expect_nm_forget.csv 加载 12297 条记录。
+
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  41%|████      | 20/49 [00:00<00:00, 190.43it/s]
+Eval:  82%|████████▏ | 40/49 [00:00<00:00, 191.18it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 193.08it/s]
+
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  41%|████      | 20/49 [00:00<00:00, 190.98it/s]
+Eval:  82%|████████▏ | 40/49 [00:00<00:00, 191.45it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 193.71it/s]
+
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  41%|████      | 20/49 [00:00<00:00, 191.84it/s]
+Eval:  82%|████████▏ | 40/49 [00:00<00:00, 191.63it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 194.14it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:25:30] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.7980
+[Utility Check] Accuracy on Retain Set: 0.7168
+[Utility Check] RMSE on Retain Set: 0.4282
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5582, AUC: 0.5647, Mean Score: 0.4806
+         Mean Score (正例): 0.5168, Mean Score (负例): 0.4442
+[[原始模型] - MLP] ACC: 0.7028, AUC: 0.7746, Mean Score: 0.4698
+         Mean Score (正例): 0.6220, Mean Score (负例): 0.3163
+[[原始模型] - CDM-Attacker] ACC: 0.6546, AUC: 0.7614, Mean Score: 0.5806
+         Mean Score (正例): 0.6457, Mean Score (负例): 0.5150
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5060, AUC: 0.4745, Mean Score: 0.4368
+         Mean Score (正例): 0.4279, Mean Score (负例): 0.4458
+[[重训练模型] - MLP] ACC: 0.5020, AUC: 0.5150, Mean Score: 0.3239
+         Mean Score (正例): 0.3290, Mean Score (负例): 0.3187
+[[重训练模型] - CDM-Attacker] ACC: 0.4819, AUC: 0.4721, Mean Score: 0.5105
+         Mean Score (正例): 0.5072, Mean Score (负例): 0.5138
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.4980, AUC: 0.4716, Mean Score: 0.4313
+         Mean Score (正例): 0.4185, Mean Score (负例): 0.4442
+[[遗忘模型] - MLP] ACC: 0.4659, AUC: 0.3566, Mean Score: 0.2859
+         Mean Score (正例): 0.2558, Mean Score (负例): 0.3163
+[[遗忘模型] - CDM-Attacker] ACC: 0.3052, AUC: 0.2142, Mean Score: 0.4990
+         Mean Score (正例): 0.4832, Mean Score (负例): 0.5150
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    34.5632 seconds
+Unlearning Time (T_unlearn):    2.5941 seconds (Method: layer_wise)
+
+Efficiency (Time Reduction Rate): 92.49%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 92.49% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --importance_method=layer_wise --enable_unlearning=1 --unlearn_ratio=0.1 --ssd_alpha=5.0 --ssd_lambda=0.5 --ssd_beta=0.3
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8644
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/frcsub/test_expect_nm_forget.csv 加载 1618 条记录。
+
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 550.94it/s]
+
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 551.73it/s]
+
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 551.75it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:26:25] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.8585
+[Utility Check] Accuracy on Retain Set: 0.7991
+[Utility Check] RMSE on Retain Set: 0.3930
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6989, AUC: 0.7604, Mean Score: 0.5060
+         Mean Score (正例): 0.6736, Mean Score (负例): 0.3376
+[[原始模型] - MLP] ACC: 0.8813, AUC: 0.9558, Mean Score: 0.5296
+         Mean Score (正例): 0.9124, Mean Score (负例): 0.1450
+[[原始模型] - CDM-Attacker] ACC: 0.8176, AUC: 0.8907, Mean Score: 0.5505
+         Mean Score (正例): 0.7454, Mean Score (负例): 0.3547
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5077, AUC: 0.5138, Mean Score: 0.3480
+         Mean Score (正例): 0.3531, Mean Score (负例): 0.3430
+[[重训练模型] - MLP] ACC: 0.5253, AUC: 0.4991, Mean Score: 0.1653
+         Mean Score (正例): 0.1929, Mean Score (负例): 0.1377
+[[重训练模型] - CDM-Attacker] ACC: 0.5033, AUC: 0.4948, Mean Score: 0.3542
+         Mean Score (正例): 0.3539, Mean Score (负例): 0.3544
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.4637, AUC: 0.4604, Mean Score: 0.3112
+         Mean Score (正例): 0.2849, Mean Score (负例): 0.3376
+[[遗忘模型] - MLP] ACC: 0.7648, AUC: 0.8426, Mean Score: 0.4110
+         Mean Score (正例): 0.6758, Mean Score (负例): 0.1450
+[[遗忘模型] - CDM-Attacker] ACC: 0.7099, AUC: 0.7838, Mean Score: 0.4737
+         Mean Score (正例): 0.5921, Mean Score (负例): 0.3547
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    22.3608 seconds
+Unlearning Time (T_unlearn):    1.4501 seconds (Method: layer_wise)
+
+Efficiency (Time Reduction Rate): 93.51%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 93.51% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --importance_method=layer_wise --enable_unlearning=1 --unlearn_ratio=0.05 --ssd_alpha=1.3 --ssd_lambda=0.1 --ssd_beta=0.5
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8633
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/frcsub/test_expect_nm_forget.csv 加载 1964 条记录。
+
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  89%|████████▊ | 55/62 [00:00<00:00, 544.36it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 544.23it/s]
+
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  89%|████████▊ | 55/62 [00:00<00:00, 546.61it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 546.76it/s]
+
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  89%|████████▊ | 55/62 [00:00<00:00, 546.86it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 546.78it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:27:30] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.7840
+[Utility Check] Accuracy on Retain Set: 0.4893
+[Utility Check] RMSE on Retain Set: 0.4975
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6323, AUC: 0.7268, Mean Score: 0.4679
+         Mean Score (正例): 0.6094, Mean Score (负例): 0.3277
+[[原始模型] - MLP] ACC: 0.8296, AUC: 0.9286, Mean Score: 0.5037
+         Mean Score (正例): 0.8415, Mean Score (负例): 0.1690
+[[原始模型] - CDM-Attacker] ACC: 0.6996, AUC: 0.8366, Mean Score: 0.6009
+         Mean Score (正例): 0.7010, Mean Score (负例): 0.5016
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5471, AUC: 0.5322, Mean Score: 0.3394
+         Mean Score (正例): 0.3708, Mean Score (负例): 0.3083
+[[重训练模型] - MLP] ACC: 0.5247, AUC: 0.6002, Mean Score: 0.2167
+         Mean Score (正例): 0.2655, Mean Score (负例): 0.1684
+[[重训练模型] - CDM-Attacker] ACC: 0.4933, AUC: 0.5324, Mean Score: 0.5021
+         Mean Score (正例): 0.5027, Mean Score (负例): 0.5015
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.4395, AUC: 0.5146, Mean Score: 0.3061
+         Mean Score (正例): 0.2843, Mean Score (负例): 0.3277
+[[遗忘模型] - MLP] ACC: 0.4619, AUC: 0.3316, Mean Score: 0.1395
+         Mean Score (正例): 0.1098, Mean Score (负例): 0.1690
+[[遗忘模型] - CDM-Attacker] ACC: 0.4215, AUC: 0.3965, Mean Score: 0.4889
+         Mean Score (正例): 0.4761, Mean Score (负例): 0.5016
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    28.2954 seconds
+Unlearning Time (T_unlearn):    1.6144 seconds (Method: layer_wise)
+
+Efficiency (Time Reduction Rate): 94.29%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 94.29% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --importance_method=layer_wise --enable_unlearning=1 --unlearn_ratio=0.01 --ssd_alpha=1.3 --ssd_lambda=0.1 --ssd_beta=0.02
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8613
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/frcsub/test_expect_nm_forget.csv 加载 2237 条记录。
+
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  79%|███████▊  | 55/70 [00:00<00:00, 546.83it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 545.83it/s]
+
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  79%|███████▊  | 55/70 [00:00<00:00, 547.23it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 546.61it/s]
+
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  67%|██████▋   | 47/70 [00:00<00:00, 466.37it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 489.74it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:28:26] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.8415
+[Utility Check] Accuracy on Retain Set: 0.7863
+[Utility Check] RMSE on Retain Set: 0.3982
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7381, AUC: 0.8511, Mean Score: 0.5338
+         Mean Score (正例): 0.7120, Mean Score (负例): 0.3378
+[[原始模型] - MLP] ACC: 0.5714, AUC: 0.8250, Mean Score: 0.8060
+         Mean Score (正例): 0.8514, Mean Score (负例): 0.7561
+[[原始模型] - CDM-Attacker] ACC: 0.5238, AUC: 0.9227, Mean Score: 0.5849
+         Mean Score (正例): 0.6135, Mean Score (负例): 0.5534
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5476, AUC: 0.4875, Mean Score: 0.4314
+         Mean Score (正例): 0.4331, Mean Score (负例): 0.4296
+[[重训练模型] - MLP] ACC: 0.4762, AUC: 0.3636, Mean Score: 0.6842
+         Mean Score (正例): 0.6234, Mean Score (负例): 0.7510
+[[重训练模型] - CDM-Attacker] ACC: 0.5238, AUC: 0.3273, Mean Score: 0.5466
+         Mean Score (正例): 0.5402, Mean Score (负例): 0.5535
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5238, AUC: 0.5080, Mean Score: 0.3607
+         Mean Score (正例): 0.3815, Mean Score (负例): 0.3378
+[[遗忘模型] - MLP] ACC: 0.2857, AUC: 0.2455, Mean Score: 0.5566
+         Mean Score (正例): 0.3752, Mean Score (负例): 0.7561
+[[遗忘模型] - CDM-Attacker] ACC: 0.5238, AUC: 0.4659, Mean Score: 0.5528
+         Mean Score (正例): 0.5523, Mean Score (负例): 0.5534
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    24.6102 seconds
+Unlearning Time (T_unlearn):    1.6843 seconds (Method: layer_wise)
+
+Efficiency (Time Reduction Rate): 93.16%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 93.16% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --model_name=kancd --dataset=math1 --hidden_dims1=256 --hidden_dims2=256 --emb_dim=15 --mf_type=ncf1 --lr=0.001 --batch_size=64 --epochs=30 --dropout1=0.3 --dropout2=0.5 --seed=3407 --importance_method=fim_diag --enable_unlearning=1 --unlearn_ratio=0.1 --ssd_alpha=2.0 --ssd_lambda=0.1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7828
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math1/test_expect_nm_forget.csv 加载 9000 条记录。
+
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 40/141 [00:00<00:00, 395.72it/s]
+Eval:  57%|█████▋    | 80/141 [00:00<00:00, 395.73it/s]
+Eval:  85%|████████▌ | 120/141 [00:00<00:00, 396.20it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 396.34it/s]
+
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 40/141 [00:00<00:00, 395.93it/s]
+Eval:  57%|█████▋    | 80/141 [00:00<00:00, 396.72it/s]
+Eval:  85%|████████▌ | 120/141 [00:00<00:00, 396.09it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 396.28it/s]
+
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 40/141 [00:00<00:00, 395.66it/s]
+Eval:  57%|█████▋    | 80/141 [00:00<00:00, 396.54it/s]
+Eval:  85%|████████▌ | 120/141 [00:00<00:00, 396.63it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 396.58it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:29:30] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7827
+[Utility Check] Accuracy on Retain Set: 0.7126
+[Utility Check] RMSE on Retain Set: 0.4334
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7025, AUC: 0.7731, Mean Score: 0.4902
+         Mean Score (正例): 0.6473, Mean Score (负例): 0.3337
+[[原始模型] - MLP] ACC: 0.8955, AUC: 0.9346, Mean Score: 0.4930
+         Mean Score (正例): 0.8393, Mean Score (负例): 0.1480
+[[原始模型] - CDM-Attacker] ACC: 0.8943, AUC: 0.9333, Mean Score: 0.4919
+         Mean Score (正例): 0.8318, Mean Score (负例): 0.1534
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4889, AUC: 0.4902, Mean Score: 0.5862
+         Mean Score (正例): 0.5807, Mean Score (负例): 0.5917
+[[重训练模型] - MLP] ACC: 0.4920, AUC: 0.4810, Mean Score: 0.1819
+         Mean Score (正例): 0.1765, Mean Score (负例): 0.1872
+[[重训练模型] - CDM-Attacker] ACC: 0.4963, AUC: 0.4868, Mean Score: 0.1824
+         Mean Score (正例): 0.1775, Mean Score (负例): 0.1872
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5704, AUC: 0.6047, Mean Score: 0.3915
+         Mean Score (正例): 0.4496, Mean Score (负例): 0.3337
+[[遗忘模型] - MLP] ACC: 0.6593, AUC: 0.6489, Mean Score: 0.2813
+         Mean Score (正例): 0.4151, Mean Score (负例): 0.1480
+[[遗忘模型] - CDM-Attacker] ACC: 0.6624, AUC: 0.6019, Mean Score: 0.2852
+         Mean Score (正例): 0.4175, Mean Score (负例): 0.1534
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    22.6975 seconds
+Unlearning Time (T_unlearn):    5.4758 seconds (Method: fim_diag)
+
+Efficiency (Time Reduction Rate): 75.88%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 75.88% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --model_name=kancd --dataset=math1 --hidden_dims1=256 --hidden_dims2=256 --emb_dim=15 --mf_type=ncf1 --lr=0.001 --batch_size=64 --epochs=30 --dropout1=0.3 --dropout2=0.5 --seed=3407 --importance_method=fim_diag --enable_unlearning=1 --unlearn_ratio=0.05 --ssd_alpha=2.0 --ssd_lambda=0.1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7869
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math1/test_expect_nm_forget.csv 加载 10918 条记录。
+
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  23%|██▎       | 40/171 [00:00<00:00, 399.79it/s]
+Eval:  47%|████▋     | 81/171 [00:00<00:00, 400.22it/s]
+Eval:  71%|███████▏  | 122/171 [00:00<00:00, 400.74it/s]
+Eval:  95%|█████████▌| 163/171 [00:00<00:00, 400.44it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 400.50it/s]
+
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  24%|██▍       | 41/171 [00:00<00:00, 400.71it/s]
+Eval:  48%|████▊     | 82/171 [00:00<00:00, 400.71it/s]
+Eval:  72%|███████▏  | 123/171 [00:00<00:00, 400.83it/s]
+Eval:  96%|█████████▌| 164/171 [00:00<00:00, 400.65it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 400.74it/s]
+
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  24%|██▍       | 41/171 [00:00<00:00, 401.17it/s]
+Eval:  48%|████▊     | 82/171 [00:00<00:00, 401.40it/s]
+Eval:  72%|███████▏  | 123/171 [00:00<00:00, 401.26it/s]
+Eval:  96%|█████████▌| 164/171 [00:00<00:00, 401.21it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 401.33it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:30:45] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7870
+[Utility Check] Accuracy on Retain Set: 0.7139
+[Utility Check] RMSE on Retain Set: 0.4306
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7146, AUC: 0.7826, Mean Score: 0.4938
+         Mean Score (正例): 0.6568, Mean Score (负例): 0.3327
+[[原始模型] - MLP] ACC: 0.8974, AUC: 0.9347, Mean Score: 0.4889
+         Mean Score (正例): 0.8430, Mean Score (负例): 0.1392
+[[原始模型] - CDM-Attacker] ACC: 0.8911, AUC: 0.9398, Mean Score: 0.4960
+         Mean Score (正例): 0.8389, Mean Score (负例): 0.1573
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4774, AUC: 0.4878, Mean Score: 0.6192
+         Mean Score (正例): 0.6114, Mean Score (负例): 0.6270
+[[重训练模型] - MLP] ACC: 0.5132, AUC: 0.5313, Mean Score: 0.1437
+         Mean Score (正例): 0.1548, Mean Score (负例): 0.1327
+[[重训练模型] - CDM-Attacker] ACC: 0.5132, AUC: 0.5450, Mean Score: 0.1611
+         Mean Score (正例): 0.1714, Mean Score (负例): 0.1509
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5607, AUC: 0.5555, Mean Score: 0.3744
+         Mean Score (正例): 0.4165, Mean Score (负例): 0.3327
+[[遗忘模型] - MLP] ACC: 0.6330, AUC: 0.5082, Mean Score: 0.2443
+         Mean Score (正例): 0.3506, Mean Score (负例): 0.1392
+[[遗忘模型] - CDM-Attacker] ACC: 0.6283, AUC: 0.5057, Mean Score: 0.2574
+         Mean Score (正例): 0.3587, Mean Score (负例): 0.1573
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    25.5073 seconds
+Unlearning Time (T_unlearn):    5.8360 seconds (Method: fim_diag)
+
+Efficiency (Time Reduction Rate): 77.12%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 77.12% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --model_name=kancd --dataset=math1 --hidden_dims1=256 --hidden_dims2=256 --emb_dim=15 --mf_type=ncf1 --lr=0.001 --batch_size=64 --epochs=30 --dropout1=0.3 --dropout2=0.5 --seed=3407 --importance_method=fim_diag --enable_unlearning=1 --unlearn_ratio=0.01 --ssd_alpha=5.0 --ssd_lambda=0.5
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7883
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math1/test_expect_nm_forget.csv 加载 12463 条记录。
+
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 396.59it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 396.21it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 395.94it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 396.07it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 396.47it/s]
+
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 396.29it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 392.46it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 393.75it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 394.75it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 383.12it/s]
+
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 395.59it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 395.41it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 395.32it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 395.49it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 395.70it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:32:03] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7883
+[Utility Check] Accuracy on Retain Set: 0.7164
+[Utility Check] RMSE on Retain Set: 0.4304
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6260, AUC: 0.6574, Mean Score: 0.4747
+         Mean Score (正例): 0.5743, Mean Score (负例): 0.3752
+[[原始模型] - MLP] ACC: 0.9331, AUC: 0.9526, Mean Score: 0.5178
+         Mean Score (正例): 0.8828, Mean Score (负例): 0.1528
+[[原始模型] - CDM-Attacker] ACC: 0.9094, AUC: 0.9407, Mean Score: 0.5924
+         Mean Score (正例): 0.7448, Mean Score (负例): 0.4399
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.4743, Mean Score: 0.4504
+         Mean Score (正例): 0.4409, Mean Score (负例): 0.4598
+[[重训练模型] - MLP] ACC: 0.4843, AUC: 0.5190, Mean Score: 0.1566
+         Mean Score (正例): 0.1565, Mean Score (负例): 0.1566
+[[重训练模型] - CDM-Attacker] ACC: 0.5118, AUC: 0.5029, Mean Score: 0.4376
+         Mean Score (正例): 0.4380, Mean Score (负例): 0.4373
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5591, AUC: 0.5394, Mean Score: 0.4094
+         Mean Score (正例): 0.4437, Mean Score (负例): 0.3752
+[[遗忘模型] - MLP] ACC: 0.6142, AUC: 0.4201, Mean Score: 0.2213
+         Mean Score (正例): 0.2898, Mean Score (负例): 0.1528
+[[遗忘模型] - CDM-Attacker] ACC: 0.5945, AUC: 0.4909, Mean Score: 0.4714
+         Mean Score (正例): 0.5029, Mean Score (负例): 0.4399
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    24.4852 seconds
+Unlearning Time (T_unlearn):    6.2411 seconds (Method: fim_diag)
+
+Efficiency (Time Reduction Rate): 74.51%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 74.51% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --importance_method=fim_diag --enable_unlearning=1 --unlearn_ratio=0.1 --ssd_alpha=2.0 --ssd_lambda=0.1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7946
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math2/test_expect_nm_forget.csv 加载 8865 条记录。
+
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  57%|█████▋    | 20/35 [00:00<00:00, 190.22it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 191.68it/s]
+
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  57%|█████▋    | 20/35 [00:00<00:00, 190.87it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 191.70it/s]
+
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  57%|█████▋    | 20/35 [00:00<00:00, 190.83it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 192.23it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:33:30] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7946
+[Utility Check] Accuracy on Retain Set: 0.7169
+[Utility Check] RMSE on Retain Set: 0.4299
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5686, AUC: 0.6030, Mean Score: 0.4915
+         Mean Score (正例): 0.5378, Mean Score (负例): 0.4450
+[[原始模型] - MLP] ACC: 0.7522, AUC: 0.7899, Mean Score: 0.5076
+         Mean Score (正例): 0.6653, Mean Score (负例): 0.3496
+[[原始模型] - CDM-Attacker] ACC: 0.7498, AUC: 0.7884, Mean Score: 0.5231
+         Mean Score (正例): 0.6687, Mean Score (负例): 0.3772
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.5069, Mean Score: 0.4392
+         Mean Score (正例): 0.4398, Mean Score (负例): 0.4385
+[[重训练模型] - MLP] ACC: 0.5035, AUC: 0.5047, Mean Score: 0.3443
+         Mean Score (正例): 0.3448, Mean Score (负例): 0.3438
+[[重训练模型] - CDM-Attacker] ACC: 0.5051, AUC: 0.4994, Mean Score: 0.3658
+         Mean Score (正例): 0.3656, Mean Score (负例): 0.3661
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5016, AUC: 0.5152, Mean Score: 0.4589
+         Mean Score (正例): 0.4728, Mean Score (负例): 0.4450
+[[遗忘模型] - MLP] ACC: 0.5973, AUC: 0.4890, Mean Score: 0.4011
+         Mean Score (正例): 0.4526, Mean Score (负例): 0.3496
+[[遗忘模型] - CDM-Attacker] ACC: 0.5894, AUC: 0.4875, Mean Score: 0.4272
+         Mean Score (正例): 0.4771, Mean Score (负例): 0.3772
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    34.7771 seconds
+Unlearning Time (T_unlearn):    2.5829 seconds (Method: fim_diag)
+
+Efficiency (Time Reduction Rate): 92.57%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 92.57% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --importance_method=fim_diag --enable_unlearning=1 --unlearn_ratio=0.05 --ssd_alpha=5.0 --ssd_lambda=0.8
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7984
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math2/test_expect_nm_forget.csv 加载 10774 条记录。
+
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  44%|████▍     | 19/43 [00:00<00:00, 188.56it/s]
+Eval:  88%|████████▊ | 38/43 [00:00<00:00, 189.05it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 191.08it/s]
+
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  44%|████▍     | 19/43 [00:00<00:00, 187.91it/s]
+Eval:  88%|████████▊ | 38/43 [00:00<00:00, 189.05it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 191.56it/s]
+
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  44%|████▍     | 19/43 [00:00<00:00, 186.51it/s]
+Eval:  88%|████████▊ | 38/43 [00:00<00:00, 188.05it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 190.61it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:35:19] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7920
+[Utility Check] Accuracy on Retain Set: 0.7121
+[Utility Check] RMSE on Retain Set: 0.4315
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5657, AUC: 0.5984, Mean Score: 0.5063
+         Mean Score (正例): 0.5495, Mean Score (负例): 0.4635
+[[原始模型] - MLP] ACC: 0.7443, AUC: 0.8027, Mean Score: 0.5086
+         Mean Score (正例): 0.6679, Mean Score (负例): 0.3510
+[[原始模型] - CDM-Attacker] ACC: 0.7608, AUC: 0.8161, Mean Score: 0.5104
+         Mean Score (正例): 0.6561, Mean Score (负例): 0.3663
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5067, AUC: 0.5027, Mean Score: 0.4823
+         Mean Score (正例): 0.4835, Mean Score (负例): 0.4810
+[[重训练模型] - MLP] ACC: 0.5224, AUC: 0.5361, Mean Score: 0.3494
+         Mean Score (正例): 0.3630, Mean Score (负例): 0.3360
+[[重训练模型] - CDM-Attacker] ACC: 0.5216, AUC: 0.5432, Mean Score: 0.3741
+         Mean Score (正例): 0.3855, Mean Score (负例): 0.3629
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5452, AUC: 0.5561, Mean Score: 0.4921
+         Mean Score (正例): 0.5210, Mean Score (负例): 0.4635
+[[遗忘模型] - MLP] ACC: 0.5720, AUC: 0.5021, Mean Score: 0.3967
+         Mean Score (正例): 0.4430, Mean Score (负例): 0.3510
+[[遗忘模型] - CDM-Attacker] ACC: 0.5736, AUC: 0.4409, Mean Score: 0.4096
+         Mean Score (正例): 0.4534, Mean Score (负例): 0.3663
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    41.9841 seconds
+Unlearning Time (T_unlearn):    2.5878 seconds (Method: fim_diag)
+
+Efficiency (Time Reduction Rate): 93.84%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 93.84% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --importance_method=fim_diag --enable_unlearning=1 --unlearn_ratio=0.01 --ssd_alpha=1.3 --ssd_lambda=0.1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7980
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math2/test_expect_nm_forget.csv 加载 12297 条记录。
+
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  39%|███▉      | 19/49 [00:00<00:00, 188.62it/s]
+Eval:  78%|███████▊  | 38/49 [00:00<00:00, 188.95it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 191.37it/s]
+
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  39%|███▉      | 19/49 [00:00<00:00, 188.56it/s]
+Eval:  78%|███████▊  | 38/49 [00:00<00:00, 189.03it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 191.40it/s]
+
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  39%|███▉      | 19/49 [00:00<00:00, 188.15it/s]
+Eval:  78%|███████▊  | 38/49 [00:00<00:00, 188.68it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 191.24it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:36:57] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.7666
+[Utility Check] Accuracy on Retain Set: 0.7017
+[Utility Check] RMSE on Retain Set: 0.4450
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5582, AUC: 0.5647, Mean Score: 0.4806
+         Mean Score (正例): 0.5168, Mean Score (负例): 0.4442
+[[原始模型] - MLP] ACC: 0.7028, AUC: 0.7746, Mean Score: 0.4698
+         Mean Score (正例): 0.6220, Mean Score (负例): 0.3163
+[[原始模型] - CDM-Attacker] ACC: 0.6546, AUC: 0.7614, Mean Score: 0.5806
+         Mean Score (正例): 0.6457, Mean Score (负例): 0.5150
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5060, AUC: 0.4745, Mean Score: 0.4368
+         Mean Score (正例): 0.4279, Mean Score (负例): 0.4458
+[[重训练模型] - MLP] ACC: 0.5020, AUC: 0.5150, Mean Score: 0.3239
+         Mean Score (正例): 0.3290, Mean Score (负例): 0.3187
+[[重训练模型] - CDM-Attacker] ACC: 0.4819, AUC: 0.4721, Mean Score: 0.5105
+         Mean Score (正例): 0.5072, Mean Score (负例): 0.5138
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5261, AUC: 0.5271, Mean Score: 0.4619
+         Mean Score (正例): 0.4796, Mean Score (负例): 0.4442
+[[遗忘模型] - MLP] ACC: 0.4900, AUC: 0.6603, Mean Score: 0.3521
+         Mean Score (正例): 0.3876, Mean Score (负例): 0.3163
+[[遗忘模型] - CDM-Attacker] ACC: 0.2851, AUC: 0.3087, Mean Score: 0.4970
+         Mean Score (正例): 0.4791, Mean Score (负例): 0.5150
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    34.9948 seconds
+Unlearning Time (T_unlearn):    2.6271 seconds (Method: fim_diag)
+
+Efficiency (Time Reduction Rate): 92.49%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 92.49% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --importance_method=fim_diag --enable_unlearning=1 --unlearn_ratio=0.1 --ssd_alpha=5.0 --ssd_lambda=0.5
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8644
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/frcsub/test_expect_nm_forget.csv 加载 1618 条记录。
+
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 549.18it/s]
+
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 547.76it/s]
+
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 548.98it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:37:52] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.8566
+[Utility Check] Accuracy on Retain Set: 0.7886
+[Utility Check] RMSE on Retain Set: 0.4278
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6989, AUC: 0.7604, Mean Score: 0.5060
+         Mean Score (正例): 0.6736, Mean Score (负例): 0.3376
+[[原始模型] - MLP] ACC: 0.8813, AUC: 0.9558, Mean Score: 0.5296
+         Mean Score (正例): 0.9124, Mean Score (负例): 0.1450
+[[原始模型] - CDM-Attacker] ACC: 0.8176, AUC: 0.8907, Mean Score: 0.5505
+         Mean Score (正例): 0.7454, Mean Score (负例): 0.3547
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5077, AUC: 0.5138, Mean Score: 0.3480
+         Mean Score (正例): 0.3531, Mean Score (负例): 0.3430
+[[重训练模型] - MLP] ACC: 0.5253, AUC: 0.4991, Mean Score: 0.1653
+         Mean Score (正例): 0.1929, Mean Score (负例): 0.1377
+[[重训练模型] - CDM-Attacker] ACC: 0.5033, AUC: 0.4948, Mean Score: 0.3542
+         Mean Score (正例): 0.3539, Mean Score (负例): 0.3544
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.4220, AUC: 0.3404, Mean Score: 0.2682
+         Mean Score (正例): 0.1991, Mean Score (负例): 0.3376
+[[遗忘模型] - MLP] ACC: 0.6330, AUC: 0.6572, Mean Score: 0.2724
+         Mean Score (正例): 0.3992, Mean Score (负例): 0.1450
+[[遗忘模型] - CDM-Attacker] ACC: 0.5824, AUC: 0.6201, Mean Score: 0.3982
+         Mean Score (正例): 0.4416, Mean Score (负例): 0.3547
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    22.2386 seconds
+Unlearning Time (T_unlearn):    1.4399 seconds (Method: fim_diag)
+
+Efficiency (Time Reduction Rate): 93.53%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 93.53% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --importance_method=fim_diag --enable_unlearning=1 --unlearn_ratio=0.05 --ssd_alpha=5.0 --ssd_lambda=0.8
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8633
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/frcsub/test_expect_nm_forget.csv 加载 1964 条记录。
+
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  90%|█████████ | 56/62 [00:00<00:00, 556.37it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 556.19it/s]
+
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  90%|█████████ | 56/62 [00:00<00:00, 558.29it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 558.29it/s]
+
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  90%|█████████ | 56/62 [00:00<00:00, 558.95it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 559.29it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:38:52] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.8551
+[Utility Check] Accuracy on Retain Set: 0.8009
+[Utility Check] RMSE on Retain Set: 0.4005
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6323, AUC: 0.7268, Mean Score: 0.4679
+         Mean Score (正例): 0.6094, Mean Score (负例): 0.3277
+[[原始模型] - MLP] ACC: 0.8296, AUC: 0.9286, Mean Score: 0.5037
+         Mean Score (正例): 0.8415, Mean Score (负例): 0.1690
+[[原始模型] - CDM-Attacker] ACC: 0.6996, AUC: 0.8366, Mean Score: 0.6009
+         Mean Score (正例): 0.7010, Mean Score (负例): 0.5016
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5471, AUC: 0.5322, Mean Score: 0.3394
+         Mean Score (正例): 0.3708, Mean Score (负例): 0.3083
+[[重训练模型] - MLP] ACC: 0.5247, AUC: 0.6002, Mean Score: 0.2167
+         Mean Score (正例): 0.2655, Mean Score (负例): 0.1684
+[[重训练模型] - CDM-Attacker] ACC: 0.4933, AUC: 0.5324, Mean Score: 0.5021
+         Mean Score (正例): 0.5027, Mean Score (负例): 0.5015
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.4081, AUC: 0.3657, Mean Score: 0.2606
+         Mean Score (正例): 0.1928, Mean Score (负例): 0.3277
+[[遗忘模型] - MLP] ACC: 0.4888, AUC: 0.4588, Mean Score: 0.1740
+         Mean Score (正例): 0.1791, Mean Score (负例): 0.1690
+[[遗忘模型] - CDM-Attacker] ACC: 0.4888, AUC: 0.4874, Mean Score: 0.5033
+         Mean Score (正例): 0.5050, Mean Score (负例): 0.5016
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    26.7803 seconds
+Unlearning Time (T_unlearn):    1.5563 seconds (Method: fim_diag)
+
+Efficiency (Time Reduction Rate): 94.19%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 94.19% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --importance_method=fim_diag --enable_unlearning=1 --unlearn_ratio=0.01 --ssd_alpha=1.3 --ssd_lambda=0.1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8613
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/frcsub/test_expect_nm_forget.csv 加载 2237 条记录。
+
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  79%|███████▊  | 55/70 [00:00<00:00, 549.80it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 548.79it/s]
+
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  79%|███████▊  | 55/70 [00:00<00:00, 544.42it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 544.05it/s]
+
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  79%|███████▊  | 55/70 [00:00<00:00, 549.90it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 549.72it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:39:48] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.8445
+[Utility Check] Accuracy on Retain Set: 0.7774
+[Utility Check] RMSE on Retain Set: 0.4133
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7381, AUC: 0.8511, Mean Score: 0.5338
+         Mean Score (正例): 0.7120, Mean Score (负例): 0.3378
+[[原始模型] - MLP] ACC: 0.5714, AUC: 0.8250, Mean Score: 0.8060
+         Mean Score (正例): 0.8514, Mean Score (负例): 0.7561
+[[原始模型] - CDM-Attacker] ACC: 0.5238, AUC: 0.9227, Mean Score: 0.5849
+         Mean Score (正例): 0.6135, Mean Score (负例): 0.5534
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5476, AUC: 0.4875, Mean Score: 0.4314
+         Mean Score (正例): 0.4331, Mean Score (负例): 0.4296
+[[重训练模型] - MLP] ACC: 0.4762, AUC: 0.3636, Mean Score: 0.6842
+         Mean Score (正例): 0.6234, Mean Score (负例): 0.7510
+[[重训练模型] - CDM-Attacker] ACC: 0.5238, AUC: 0.3273, Mean Score: 0.5466
+         Mean Score (正例): 0.5402, Mean Score (负例): 0.5535
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5476, AUC: 0.4648, Mean Score: 0.3478
+         Mean Score (正例): 0.3569, Mean Score (负例): 0.3378
+[[遗忘模型] - MLP] ACC: 0.2619, AUC: 0.2455, Mean Score: 0.5618
+         Mean Score (正例): 0.3852, Mean Score (负例): 0.7561
+[[遗忘模型] - CDM-Attacker] ACC: 0.5238, AUC: 0.4386, Mean Score: 0.5518
+         Mean Score (正例): 0.5504, Mean Score (负例): 0.5534
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    24.2858 seconds
+Unlearning Time (T_unlearn):    1.6557 seconds (Method: fim_diag)
+
+Efficiency (Time Reduction Rate): 93.18%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 93.18% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --importance_method=hessian_diag --enable_unlearning=1 --unlearn_ratio=0.01 --hessian_samples=20 --hessian_hvp_batches=2
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8613
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/frcsub/test_expect_nm_forget.csv 加载 2237 条记录。
+
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  79%|███████▊  | 55/70 [00:00<00:00, 547.72it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 547.09it/s]
+
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  79%|███████▊  | 55/70 [00:00<00:00, 548.57it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 548.18it/s]
+
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  79%|███████▊  | 55/70 [00:00<00:00, 548.83it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 547.58it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:40:42] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7915
+[Utility Check] Accuracy on Retain Set: 0.7202
+[Utility Check] RMSE on Retain Set: 0.4422
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7381, AUC: 0.8511, Mean Score: 0.5338
+         Mean Score (正例): 0.7120, Mean Score (负例): 0.3378
+[[原始模型] - MLP] ACC: 0.5714, AUC: 0.8250, Mean Score: 0.8060
+         Mean Score (正例): 0.8514, Mean Score (负例): 0.7561
+[[原始模型] - CDM-Attacker] ACC: 0.5238, AUC: 0.5727, Mean Score: 0.5532
+         Mean Score (正例): 0.5571, Mean Score (负例): 0.5490
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5476, AUC: 0.4875, Mean Score: 0.4314
+         Mean Score (正例): 0.4331, Mean Score (负例): 0.4296
+[[重训练模型] - MLP] ACC: 0.4762, AUC: 0.3636, Mean Score: 0.6842
+         Mean Score (正例): 0.6234, Mean Score (负例): 0.7510
+[[重训练模型] - CDM-Attacker] ACC: 0.3810, AUC: 0.2000, Mean Score: 0.5338
+         Mean Score (正例): 0.5199, Mean Score (负例): 0.5490
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5476, AUC: 0.6011, Mean Score: 0.3806
+         Mean Score (正例): 0.4194, Mean Score (负例): 0.3378
+[[遗忘模型] - MLP] ACC: 0.2857, AUC: 0.1659, Mean Score: 0.5537
+         Mean Score (正例): 0.3697, Mean Score (负例): 0.7561
+[[遗忘模型] - CDM-Attacker] ACC: 0.5238, AUC: 0.0000, Mean Score: 0.5273
+         Mean Score (正例): 0.5076, Mean Score (负例): 0.5490
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    24.5444 seconds
+Unlearning Time (T_unlearn):    1.1385 seconds (Method: hessian_diag)
+
+Efficiency (Time Reduction Rate): 95.36%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 95.36% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --importance_method=hessian_diag --enable_unlearning=1 --unlearn_ratio=0.05 --hessian_samples=10 --hessian_hvp_batches=1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8633
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/frcsub/test_expect_nm_forget.csv 加载 1964 条记录。
+
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  89%|████████▊ | 55/62 [00:00<00:00, 545.88it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 546.25it/s]
+
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  90%|█████████ | 56/62 [00:00<00:00, 550.52it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 549.97it/s]
+
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  90%|█████████ | 56/62 [00:00<00:00, 551.25it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 551.44it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:41:40] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.7554
+[Utility Check] Accuracy on Retain Set: 0.5728
+[Utility Check] RMSE on Retain Set: 0.4938
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6323, AUC: 0.7268, Mean Score: 0.4679
+         Mean Score (正例): 0.6094, Mean Score (负例): 0.3277
+[[原始模型] - MLP] ACC: 0.8296, AUC: 0.9286, Mean Score: 0.5037
+         Mean Score (正例): 0.8415, Mean Score (负例): 0.1690
+[[原始模型] - CDM-Attacker] ACC: 0.7265, AUC: 0.8053, Mean Score: 0.6025
+         Mean Score (正例): 0.7105, Mean Score (负例): 0.4954
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5471, AUC: 0.5322, Mean Score: 0.3394
+         Mean Score (正例): 0.3708, Mean Score (负例): 0.3083
+[[重训练模型] - MLP] ACC: 0.5247, AUC: 0.6002, Mean Score: 0.2167
+         Mean Score (正例): 0.2655, Mean Score (负例): 0.1684
+[[重训练模型] - CDM-Attacker] ACC: 0.5650, AUC: 0.5368, Mean Score: 0.4968
+         Mean Score (正例): 0.4977, Mean Score (负例): 0.4959
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.4260, AUC: 0.5599, Mean Score: 0.3098
+         Mean Score (正例): 0.2918, Mean Score (负例): 0.3277
+[[遗忘模型] - MLP] ACC: 0.4843, AUC: 0.4338, Mean Score: 0.1651
+         Mean Score (正例): 0.1612, Mean Score (负例): 0.1690
+[[遗忘模型] - CDM-Attacker] ACC: 0.5112, AUC: 0.4690, Mean Score: 0.4923
+         Mean Score (正例): 0.4892, Mean Score (负例): 0.4954
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    27.6418 seconds
+Unlearning Time (T_unlearn):    0.6986 seconds (Method: hessian_diag)
+
+Efficiency (Time Reduction Rate): 97.47%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 97.47% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --importance_method=hessian_diag --enable_unlearning=1 --unlearn_ratio=0.1 --hessian_samples=20 --hessian_hvp_batches=1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8644
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/frcsub/test_expect_nm_forget.csv 加载 1618 条记录。
+
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 545.48it/s]
+
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 545.37it/s]
+
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 545.72it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:42:35] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.8384
+[Utility Check] Accuracy on Retain Set: 0.7689
+[Utility Check] RMSE on Retain Set: 0.4194
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6989, AUC: 0.7604, Mean Score: 0.5060
+         Mean Score (正例): 0.6736, Mean Score (负例): 0.3376
+[[原始模型] - MLP] ACC: 0.8813, AUC: 0.9558, Mean Score: 0.5296
+         Mean Score (正例): 0.9124, Mean Score (负例): 0.1450
+[[原始模型] - CDM-Attacker] ACC: 0.8330, AUC: 0.8893, Mean Score: 0.5525
+         Mean Score (正例): 0.7367, Mean Score (负例): 0.3675
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5077, AUC: 0.5138, Mean Score: 0.3480
+         Mean Score (正例): 0.3531, Mean Score (负例): 0.3430
+[[重训练模型] - MLP] ACC: 0.5253, AUC: 0.4991, Mean Score: 0.1653
+         Mean Score (正例): 0.1929, Mean Score (负例): 0.1377
+[[重训练模型] - CDM-Attacker] ACC: 0.5187, AUC: 0.4823, Mean Score: 0.3677
+         Mean Score (正例): 0.3672, Mean Score (负例): 0.3683
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.4835, AUC: 0.4791, Mean Score: 0.3202
+         Mean Score (正例): 0.3029, Mean Score (负例): 0.3376
+[[遗忘模型] - MLP] ACC: 0.6176, AUC: 0.6721, Mean Score: 0.2723
+         Mean Score (正例): 0.3991, Mean Score (负例): 0.1450
+[[遗忘模型] - CDM-Attacker] ACC: 0.6593, AUC: 0.6804, Mean Score: 0.4337
+         Mean Score (正例): 0.4996, Mean Score (负例): 0.3675
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    22.9662 seconds
+Unlearning Time (T_unlearn):    0.9101 seconds (Method: hessian_diag)
+
+Efficiency (Time Reduction Rate): 96.04%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 96.04% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --importance_method=hessian_diag --enable_unlearning=1 --unlearn_ratio=0.01 --hessian_samples=40 --hessian_hvp_batches=2
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7883
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math1/test_expect_nm_forget.csv 加载 12463 条记录。
+
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 390.48it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 390.96it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 391.28it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 391.92it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 391.65it/s]
+
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 391.04it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 391.03it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 390.73it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 391.07it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 389.75it/s]
+
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 390.13it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 390.11it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 390.11it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 390.37it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 390.31it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:43:49] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7033
+[Utility Check] Accuracy on Retain Set: 0.6565
+[Utility Check] RMSE on Retain Set: 0.4702
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6260, AUC: 0.6574, Mean Score: 0.4747
+         Mean Score (正例): 0.5743, Mean Score (负例): 0.3752
+[[原始模型] - MLP] ACC: 0.9331, AUC: 0.9526, Mean Score: 0.5178
+         Mean Score (正例): 0.8828, Mean Score (负例): 0.1528
+[[原始模型] - CDM-Attacker] ACC: 0.9094, AUC: 0.9394, Mean Score: 0.5965
+         Mean Score (正例): 0.7484, Mean Score (负例): 0.4446
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.4743, Mean Score: 0.4504
+         Mean Score (正例): 0.4409, Mean Score (负例): 0.4598
+[[重训练模型] - MLP] ACC: 0.4843, AUC: 0.5190, Mean Score: 0.1566
+         Mean Score (正例): 0.1565, Mean Score (负例): 0.1566
+[[重训练模型] - CDM-Attacker] ACC: 0.5079, AUC: 0.4881, Mean Score: 0.4394
+         Mean Score (正例): 0.4390, Mean Score (负例): 0.4398
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5984, AUC: 0.6216, Mean Score: 0.4647
+         Mean Score (正例): 0.5542, Mean Score (负例): 0.3752
+[[遗忘模型] - MLP] ACC: 0.5079, AUC: 0.4658, Mean Score: 0.1471
+         Mean Score (正例): 0.1414, Mean Score (负例): 0.1528
+[[遗忘模型] - CDM-Attacker] ACC: 0.5236, AUC: 0.5844, Mean Score: 0.4533
+         Mean Score (正例): 0.4620, Mean Score (负例): 0.4446
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    24.4403 seconds
+Unlearning Time (T_unlearn):    3.9340 seconds (Method: hessian_diag)
+
+Efficiency (Time Reduction Rate): 83.90%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 83.90% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --importance_method=hessian_diag --enable_unlearning=1 --unlearn_ratio=0.05 --hessian_samples=10 --hessian_hvp_batches=1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7869
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math1/test_expect_nm_forget.csv 加载 10918 条记录。
+
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  23%|██▎       | 40/171 [00:00<00:00, 394.80it/s]
+Eval:  47%|████▋     | 80/171 [00:00<00:00, 395.64it/s]
+Eval:  70%|███████   | 120/171 [00:00<00:00, 395.79it/s]
+Eval:  94%|█████████▎| 160/171 [00:00<00:00, 396.08it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 396.09it/s]
+
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  23%|██▎       | 40/171 [00:00<00:00, 395.54it/s]
+Eval:  47%|████▋     | 80/171 [00:00<00:00, 395.66it/s]
+Eval:  70%|███████   | 120/171 [00:00<00:00, 395.87it/s]
+Eval:  94%|█████████▎| 160/171 [00:00<00:00, 396.33it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 396.09it/s]
+
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  23%|██▎       | 40/171 [00:00<00:00, 396.14it/s]
+Eval:  47%|████▋     | 80/171 [00:00<00:00, 396.04it/s]
+Eval:  70%|███████   | 120/171 [00:00<00:00, 396.11it/s]
+Eval:  94%|█████████▎| 160/171 [00:00<00:00, 396.12it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 396.14it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:44:53] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.6726
+[Utility Check] Accuracy on Retain Set: 0.6259
+[Utility Check] RMSE on Retain Set: 0.4798
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7146, AUC: 0.7826, Mean Score: 0.4938
+         Mean Score (正例): 0.6568, Mean Score (负例): 0.3327
+[[原始模型] - MLP] ACC: 0.8974, AUC: 0.9347, Mean Score: 0.4889
+         Mean Score (正例): 0.8430, Mean Score (负例): 0.1392
+[[原始模型] - CDM-Attacker] ACC: 0.8904, AUC: 0.9371, Mean Score: 0.4970
+         Mean Score (正例): 0.8382, Mean Score (负例): 0.1600
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4774, AUC: 0.4878, Mean Score: 0.6192
+         Mean Score (正例): 0.6114, Mean Score (负例): 0.6270
+[[重训练模型] - MLP] ACC: 0.5132, AUC: 0.5313, Mean Score: 0.1437
+         Mean Score (正例): 0.1548, Mean Score (负例): 0.1327
+[[重训练模型] - CDM-Attacker] ACC: 0.5101, AUC: 0.5361, Mean Score: 0.1586
+         Mean Score (正例): 0.1682, Mean Score (负例): 0.1491
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5630, AUC: 0.5989, Mean Score: 0.3871
+         Mean Score (正例): 0.4421, Mean Score (负例): 0.3327
+[[遗忘模型] - MLP] ACC: 0.8281, AUC: 0.9590, Mean Score: 0.4290
+         Mean Score (正例): 0.7224, Mean Score (负例): 0.1392
+[[遗忘模型] - CDM-Attacker] ACC: 0.7908, AUC: 0.8127, Mean Score: 0.3963
+         Mean Score (正例): 0.6356, Mean Score (负例): 0.1600
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    25.6009 seconds
+Unlearning Time (T_unlearn):    1.9130 seconds (Method: hessian_diag)
+
+Efficiency (Time Reduction Rate): 92.53%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 92.53% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --importance_method=hessian_diag --enable_unlearning=1 --unlearn_ratio=0.1 --hessian_samples=10 --hessian_hvp_batches=1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7828
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math1/test_expect_nm_forget.csv 加载 9000 条记录。
+
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 40/141 [00:00<00:00, 395.63it/s]
+Eval:  57%|█████▋    | 80/141 [00:00<00:00, 395.98it/s]
+Eval:  85%|████████▌ | 120/141 [00:00<00:00, 395.45it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 395.77it/s]
+
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 40/141 [00:00<00:00, 396.19it/s]
+Eval:  57%|█████▋    | 80/141 [00:00<00:00, 396.74it/s]
+Eval:  85%|████████▌ | 120/141 [00:00<00:00, 396.54it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 396.67it/s]
+
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 40/141 [00:00<00:00, 395.29it/s]
+Eval:  57%|█████▋    | 80/141 [00:00<00:00, 395.89it/s]
+Eval:  85%|████████▌ | 120/141 [00:00<00:00, 396.14it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 396.12it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:45:59] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.6960
+[Utility Check] Accuracy on Retain Set: 0.6233
+[Utility Check] RMSE on Retain Set: 0.4782
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7025, AUC: 0.7731, Mean Score: 0.4902
+         Mean Score (正例): 0.6473, Mean Score (负例): 0.3337
+[[原始模型] - MLP] ACC: 0.8955, AUC: 0.9346, Mean Score: 0.4930
+         Mean Score (正例): 0.8393, Mean Score (负例): 0.1480
+[[原始模型] - CDM-Attacker] ACC: 0.8955, AUC: 0.9312, Mean Score: 0.4982
+         Mean Score (正例): 0.8380, Mean Score (负例): 0.1598
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4889, AUC: 0.4902, Mean Score: 0.5862
+         Mean Score (正例): 0.5807, Mean Score (负例): 0.5917
+[[重训练模型] - MLP] ACC: 0.4920, AUC: 0.4810, Mean Score: 0.1819
+         Mean Score (正例): 0.1765, Mean Score (负例): 0.1872
+[[重训练模型] - CDM-Attacker] ACC: 0.4994, AUC: 0.4879, Mean Score: 0.2180
+         Mean Score (正例): 0.2118, Mean Score (负例): 0.2241
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5556, AUC: 0.6084, Mean Score: 0.3813
+         Mean Score (正例): 0.4291, Mean Score (负例): 0.3337
+[[遗忘模型] - MLP] ACC: 0.8834, AUC: 0.9464, Mean Score: 0.4876
+         Mean Score (正例): 0.8285, Mean Score (负例): 0.1480
+[[遗忘模型] - CDM-Attacker] ACC: 0.8838, AUC: 0.9322, Mean Score: 0.4904
+         Mean Score (正例): 0.8224, Mean Score (负例): 0.1598
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    21.8933 seconds
+Unlearning Time (T_unlearn):    1.9710 seconds (Method: hessian_diag)
+
+Efficiency (Time Reduction Rate): 91.00%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 91.00% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --importance_method=hessian_diag --enable_unlearning=1 --unlearn_ratio=0.01 --hessian_samples=10 --hessian_hvp_batches=1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7980
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math2/test_expect_nm_forget.csv 加载 12297 条记录。
+
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  41%|████      | 20/49 [00:00<00:00, 192.21it/s]
+Eval:  82%|████████▏ | 40/49 [00:00<00:00, 192.04it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 194.52it/s]
+
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  41%|████      | 20/49 [00:00<00:00, 191.94it/s]
+Eval:  82%|████████▏ | 40/49 [00:00<00:00, 192.07it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 194.72it/s]
+
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  41%|████      | 20/49 [00:00<00:00, 192.05it/s]
+Eval:  82%|████████▏ | 40/49 [00:00<00:00, 192.57it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 195.12it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:47:33] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.5341
+[Utility Check] Accuracy on Retain Set: 0.5613
+[Utility Check] RMSE on Retain Set: 0.5047
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5582, AUC: 0.5647, Mean Score: 0.4806
+         Mean Score (正例): 0.5168, Mean Score (负例): 0.4442
+[[原始模型] - MLP] ACC: 0.7028, AUC: 0.7746, Mean Score: 0.4698
+         Mean Score (正例): 0.6220, Mean Score (负例): 0.3163
+[[原始模型] - CDM-Attacker] ACC: 0.6827, AUC: 0.7616, Mean Score: 0.5702
+         Mean Score (正例): 0.6394, Mean Score (负例): 0.5003
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5060, AUC: 0.4745, Mean Score: 0.4368
+         Mean Score (正例): 0.4279, Mean Score (负例): 0.4458
+[[重训练模型] - MLP] ACC: 0.5020, AUC: 0.5150, Mean Score: 0.3239
+         Mean Score (正例): 0.3290, Mean Score (负例): 0.3187
+[[重训练模型] - CDM-Attacker] ACC: 0.4900, AUC: 0.4481, Mean Score: 0.4955
+         Mean Score (正例): 0.4907, Mean Score (负例): 0.5004
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5703, AUC: 0.5407, Mean Score: 0.4717
+         Mean Score (正例): 0.4990, Mean Score (负例): 0.4442
+[[遗忘模型] - MLP] ACC: 0.4137, AUC: 0.0000, Mean Score: 0.1638
+         Mean Score (正例): 0.0126, Mean Score (负例): 0.3163
+[[遗忘模型] - CDM-Attacker] ACC: 0.3133, AUC: 0.5347, Mean Score: 0.4950
+         Mean Score (正例): 0.4897, Mean Score (负例): 0.5003
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    34.8721 seconds
+Unlearning Time (T_unlearn):    1.2265 seconds (Method: hessian_diag)
+
+Efficiency (Time Reduction Rate): 96.48%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 96.48% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --importance_method=hessian_diag --enable_unlearning=1 --unlearn_ratio=0.05 --hessian_samples=10 --hessian_hvp_batches=2
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7984
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math2/test_expect_nm_forget.csv 加载 10774 条记录。
+
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  47%|████▋     | 20/43 [00:00<00:00, 191.08it/s]
+Eval:  93%|█████████▎| 40/43 [00:00<00:00, 191.45it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 194.01it/s]
+
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  47%|████▋     | 20/43 [00:00<00:00, 191.37it/s]
+Eval:  93%|█████████▎| 40/43 [00:00<00:00, 191.41it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 194.05it/s]
+
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  47%|████▋     | 20/43 [00:00<00:00, 191.39it/s]
+Eval:  93%|█████████▎| 40/43 [00:00<00:00, 191.48it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 194.13it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:49:13] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.6432
+[Utility Check] Accuracy on Retain Set: 0.5876
+[Utility Check] RMSE on Retain Set: 0.4847
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5657, AUC: 0.5984, Mean Score: 0.5063
+         Mean Score (正例): 0.5495, Mean Score (负例): 0.4635
+[[原始模型] - MLP] ACC: 0.7443, AUC: 0.8027, Mean Score: 0.5086
+         Mean Score (正例): 0.6679, Mean Score (负例): 0.3510
+[[原始模型] - CDM-Attacker] ACC: 0.7592, AUC: 0.8162, Mean Score: 0.5194
+         Mean Score (正例): 0.6660, Mean Score (负例): 0.3745
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5067, AUC: 0.5027, Mean Score: 0.4823
+         Mean Score (正例): 0.4835, Mean Score (负例): 0.4810
+[[重训练模型] - MLP] ACC: 0.5224, AUC: 0.5361, Mean Score: 0.3494
+         Mean Score (正例): 0.3630, Mean Score (负例): 0.3360
+[[重训练模型] - CDM-Attacker] ACC: 0.5256, AUC: 0.5461, Mean Score: 0.3797
+         Mean Score (正例): 0.3918, Mean Score (负例): 0.3677
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5429, AUC: 0.5787, Mean Score: 0.4921
+         Mean Score (正例): 0.5209, Mean Score (负例): 0.4635
+[[遗忘模型] - MLP] ACC: 0.4493, AUC: 0.1824, Mean Score: 0.2924
+         Mean Score (正例): 0.2331, Mean Score (负例): 0.3510
+[[遗忘模型] - CDM-Attacker] ACC: 0.8828, AUC: 0.9748, Mean Score: 0.5407
+         Mean Score (正例): 0.7088, Mean Score (负例): 0.3745
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    41.4888 seconds
+Unlearning Time (T_unlearn):    1.6531 seconds (Method: hessian_diag)
+
+Efficiency (Time Reduction Rate): 96.02%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 96.02% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --importance_method=hessian_diag --enable_unlearning=1 --unlearn_ratio=0.1 --hessian_samples=10 --hessian_hvp_batches=2
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7946
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+[Dataset] 已从文件 /root/hml/PYCD/data/math2/test_expect_nm_forget.csv 加载 8865 条记录。
+
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  54%|█████▍    | 19/35 [00:00<00:00, 188.27it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 189.49it/s]
+
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  54%|█████▍    | 19/35 [00:00<00:00, 188.61it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 190.09it/s]
+
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  54%|█████▍    | 19/35 [00:00<00:00, 188.51it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 189.89it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:50:51] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.6253
+[Utility Check] Accuracy on Retain Set: 0.5462
+[Utility Check] RMSE on Retain Set: 0.4969
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5686, AUC: 0.6030, Mean Score: 0.4915
+         Mean Score (正例): 0.5378, Mean Score (负例): 0.4450
+[[原始模型] - MLP] ACC: 0.7522, AUC: 0.7899, Mean Score: 0.5076
+         Mean Score (正例): 0.6653, Mean Score (负例): 0.3496
+[[原始模型] - CDM-Attacker] ACC: 0.7498, AUC: 0.7919, Mean Score: 0.5178
+         Mean Score (正例): 0.6663, Mean Score (负例): 0.3691
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.5069, Mean Score: 0.4392
+         Mean Score (正例): 0.4398, Mean Score (负例): 0.4385
+[[重训练模型] - MLP] ACC: 0.5035, AUC: 0.5047, Mean Score: 0.3443
+         Mean Score (正例): 0.3448, Mean Score (负例): 0.3438
+[[重训练模型] - CDM-Attacker] ACC: 0.5051, AUC: 0.5010, Mean Score: 0.3623
+         Mean Score (正例): 0.3623, Mean Score (负例): 0.3623
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.4655, AUC: 0.4481, Mean Score: 0.4299
+         Mean Score (正例): 0.4149, Mean Score (负例): 0.4450
+[[遗忘模型] - MLP] ACC: 0.5671, AUC: 0.7796, Mean Score: 0.4082
+         Mean Score (正例): 0.4666, Mean Score (负例): 0.3496
+[[遗忘模型] - CDM-Attacker] ACC: 0.8839, AUC: 0.9490, Mean Score: 0.5581
+         Mean Score (正例): 0.7468, Mean Score (负例): 0.3691
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    35.0610 seconds
+Unlearning Time (T_unlearn):    1.8336 seconds (Method: hessian_diag)
+
+Efficiency (Time Reduction Rate): 94.77%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 94.77% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.01 --ga_lr=1e-05 --ga_steps=1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8613
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  80%|████████  | 56/70 [00:00<00:00, 551.73it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 550.58it/s]
+
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  80%|████████  | 56/70 [00:00<00:00, 552.94it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 552.50it/s]
+
+Eval:   0%|          | 0/70 [00:00<?, ?it/s]
+Eval:  79%|███████▊  | 55/70 [00:00<00:00, 543.20it/s]
+Eval: 100%|██████████| 70/70 [00:00<00:00, 544.97it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:51:51] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.8613
+[Utility Check] Accuracy on Retain Set: 0.8042
+[Utility Check] RMSE on Retain Set: 0.3895
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7381, AUC: 0.8511, Mean Score: 0.5338
+         Mean Score (正例): 0.7120, Mean Score (负例): 0.3378
+[[原始模型] - MLP] ACC: 0.5714, AUC: 0.8250, Mean Score: 0.8060
+         Mean Score (正例): 0.8514, Mean Score (负例): 0.7561
+[[原始模型] - CDM-Attacker] ACC: 0.4762, AUC: 0.6364, Mean Score: 0.5512
+         Mean Score (正例): 0.5690, Mean Score (负例): 0.5318
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5476, AUC: 0.4875, Mean Score: 0.4314
+         Mean Score (正例): 0.4331, Mean Score (负例): 0.4296
+[[重训练模型] - MLP] ACC: 0.4762, AUC: 0.3636, Mean Score: 0.6842
+         Mean Score (正例): 0.6234, Mean Score (负例): 0.7510
+[[重训练模型] - CDM-Attacker] ACC: 0.4762, AUC: 0.1455, Mean Score: 0.5189
+         Mean Score (正例): 0.5068, Mean Score (负例): 0.5321
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.7381, AUC: 0.8511, Mean Score: 0.5338
+         Mean Score (正例): 0.7120, Mean Score (负例): 0.3378
+[[遗忘模型] - MLP] ACC: 0.5714, AUC: 0.8250, Mean Score: 0.8060
+         Mean Score (正例): 0.8515, Mean Score (负例): 0.7561
+[[遗忘模型] - CDM-Attacker] ACC: 0.4762, AUC: 0.6364, Mean Score: 0.5512
+         Mean Score (正例): 0.5689, Mean Score (负例): 0.5318
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    24.5376 seconds
+Unlearning Time (T_unlearn):    0.4260 seconds (Method: gradient_ascent)
+
+Efficiency (Time Reduction Rate): 98.26%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 98.26% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.05 --ga_lr=0.0001 --ga_steps=5
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8633
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  87%|████████▋ | 54/62 [00:00<00:00, 539.03it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 538.51it/s]
+
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  87%|████████▋ | 54/62 [00:00<00:00, 539.30it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 539.42it/s]
+
+Eval:   0%|          | 0/62 [00:00<?, ?it/s]
+Eval:  87%|████████▋ | 54/62 [00:00<00:00, 539.41it/s]
+Eval: 100%|██████████| 62/62 [00:00<00:00, 539.46it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:52:49] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.8627
+[Utility Check] Accuracy on Retain Set: 0.8091
+[Utility Check] RMSE on Retain Set: 0.3934
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6323, AUC: 0.7268, Mean Score: 0.4679
+         Mean Score (正例): 0.6094, Mean Score (负例): 0.3277
+[[原始模型] - MLP] ACC: 0.8296, AUC: 0.9286, Mean Score: 0.5037
+         Mean Score (正例): 0.8415, Mean Score (负例): 0.1690
+[[原始模型] - CDM-Attacker] ACC: 0.7668, AUC: 0.8008, Mean Score: 0.5756
+         Mean Score (正例): 0.6962, Mean Score (负例): 0.4560
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5471, AUC: 0.5322, Mean Score: 0.3394
+         Mean Score (正例): 0.3708, Mean Score (负例): 0.3083
+[[重训练模型] - MLP] ACC: 0.5247, AUC: 0.6002, Mean Score: 0.2167
+         Mean Score (正例): 0.2655, Mean Score (负例): 0.1684
+[[重训练模型] - CDM-Attacker] ACC: 0.5202, AUC: 0.5203, Mean Score: 0.4551
+         Mean Score (正例): 0.4533, Mean Score (负例): 0.4570
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6368, AUC: 0.6997, Mean Score: 0.4601
+         Mean Score (正例): 0.5936, Mean Score (负例): 0.3277
+[[遗忘模型] - MLP] ACC: 0.8341, AUC: 0.9325, Mean Score: 0.5080
+         Mean Score (正例): 0.8501, Mean Score (负例): 0.1690
+[[遗忘模型] - CDM-Attacker] ACC: 0.7623, AUC: 0.7958, Mean Score: 0.5743
+         Mean Score (正例): 0.6936, Mean Score (负例): 0.4560
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    27.8275 seconds
+Unlearning Time (T_unlearn):    0.5157 seconds (Method: gradient_ascent)
+
+Efficiency (Time Reduction Rate): 98.15%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 98.15% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.1 --ga_lr=0.0001 --ga_steps=5
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8644
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 549.78it/s]
+
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 551.39it/s]
+
+Eval:   0%|          | 0/51 [00:00<?, ?it/s]
+Eval: 100%|██████████| 51/51 [00:00<00:00, 552.19it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:53:44] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.8629
+[Utility Check] Accuracy on Retain Set: 0.7979
+[Utility Check] RMSE on Retain Set: 0.3995
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6989, AUC: 0.7604, Mean Score: 0.5060
+         Mean Score (正例): 0.6736, Mean Score (负例): 0.3376
+[[原始模型] - MLP] ACC: 0.8813, AUC: 0.9558, Mean Score: 0.5296
+         Mean Score (正例): 0.9124, Mean Score (负例): 0.1450
+[[原始模型] - CDM-Attacker] ACC: 0.8132, AUC: 0.8995, Mean Score: 0.5595
+         Mean Score (正例): 0.7673, Mean Score (负例): 0.3507
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5077, AUC: 0.5138, Mean Score: 0.3480
+         Mean Score (正例): 0.3531, Mean Score (负例): 0.3430
+[[重训练模型] - MLP] ACC: 0.5253, AUC: 0.4991, Mean Score: 0.1653
+         Mean Score (正例): 0.1929, Mean Score (负例): 0.1377
+[[重训练模型] - CDM-Attacker] ACC: 0.4989, AUC: 0.4767, Mean Score: 0.3496
+         Mean Score (正例): 0.3483, Mean Score (负例): 0.3510
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6725, AUC: 0.7328, Mean Score: 0.4897
+         Mean Score (正例): 0.6411, Mean Score (负例): 0.3376
+[[遗忘模型] - MLP] ACC: 0.8769, AUC: 0.9522, Mean Score: 0.5239
+         Mean Score (正例): 0.9011, Mean Score (负例): 0.1450
+[[遗忘模型] - CDM-Attacker] ACC: 0.8110, AUC: 0.8916, Mean Score: 0.5557
+         Mean Score (正例): 0.7597, Mean Score (负例): 0.3507
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    22.4730 seconds
+Unlearning Time (T_unlearn):    0.5752 seconds (Method: gradient_ascent)
+
+Efficiency (Time Reduction Rate): 97.44%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 97.44% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.01 --ga_lr=0.0001 --ga_steps=1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7883
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 393.20it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 393.05it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 393.18it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 393.21it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 393.28it/s]
+
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 393.09it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 393.08it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 393.39it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 392.97it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 392.98it/s]
+
+Eval:   0%|          | 0/195 [00:00<?, ?it/s]
+Eval:  21%|██        | 40/195 [00:00<00:00, 391.43it/s]
+Eval:  41%|████      | 80/195 [00:00<00:00, 391.53it/s]
+Eval:  62%|██████▏   | 120/195 [00:00<00:00, 392.02it/s]
+Eval:  82%|████████▏ | 160/195 [00:00<00:00, 392.67it/s]
+Eval: 100%|██████████| 195/195 [00:00<00:00, 392.43it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:54:56] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7883
+[Utility Check] Accuracy on Retain Set: 0.7171
+[Utility Check] RMSE on Retain Set: 0.4304
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6260, AUC: 0.6574, Mean Score: 0.4747
+         Mean Score (正例): 0.5743, Mean Score (负例): 0.3752
+[[原始模型] - MLP] ACC: 0.9331, AUC: 0.9526, Mean Score: 0.5178
+         Mean Score (正例): 0.8828, Mean Score (负例): 0.1528
+[[原始模型] - CDM-Attacker] ACC: 0.9331, AUC: 0.9498, Mean Score: 0.6042
+         Mean Score (正例): 0.7752, Mean Score (负例): 0.4333
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.4743, Mean Score: 0.4504
+         Mean Score (正例): 0.4409, Mean Score (负例): 0.4598
+[[重训练模型] - MLP] ACC: 0.4843, AUC: 0.5190, Mean Score: 0.1566
+         Mean Score (正例): 0.1565, Mean Score (负例): 0.1566
+[[重训练模型] - CDM-Attacker] ACC: 0.4803, AUC: 0.5261, Mean Score: 0.4320
+         Mean Score (正例): 0.4324, Mean Score (负例): 0.4316
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6024, AUC: 0.6222, Mean Score: 0.4569
+         Mean Score (正例): 0.5386, Mean Score (负例): 0.3752
+[[遗忘模型] - MLP] ACC: 0.9331, AUC: 0.9522, Mean Score: 0.5182
+         Mean Score (正例): 0.8837, Mean Score (负例): 0.1528
+[[遗忘模型] - CDM-Attacker] ACC: 0.9331, AUC: 0.9495, Mean Score: 0.6044
+         Mean Score (正例): 0.7755, Mean Score (负例): 0.4333
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    24.6127 seconds
+Unlearning Time (T_unlearn):    1.5936 seconds (Method: gradient_ascent)
+
+Efficiency (Time Reduction Rate): 93.53%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 93.53% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.05 --ga_lr=5e-05 --ga_steps=5
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7869
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  23%|██▎       | 40/171 [00:00<00:00, 391.06it/s]
+Eval:  47%|████▋     | 80/171 [00:00<00:00, 391.35it/s]
+Eval:  70%|███████   | 120/171 [00:00<00:00, 391.93it/s]
+Eval:  94%|█████████▎| 160/171 [00:00<00:00, 391.87it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 391.97it/s]
+
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  23%|██▎       | 40/171 [00:00<00:00, 391.52it/s]
+Eval:  47%|████▋     | 80/171 [00:00<00:00, 391.76it/s]
+Eval:  70%|███████   | 120/171 [00:00<00:00, 391.84it/s]
+Eval:  94%|█████████▎| 160/171 [00:00<00:00, 391.87it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 391.97it/s]
+
+Eval:   0%|          | 0/171 [00:00<?, ?it/s]
+Eval:  23%|██▎       | 40/171 [00:00<00:00, 391.53it/s]
+Eval:  47%|████▋     | 80/171 [00:00<00:00, 392.14it/s]
+Eval:  70%|███████   | 120/171 [00:00<00:00, 392.20it/s]
+Eval:  94%|█████████▎| 160/171 [00:00<00:00, 392.30it/s]
+Eval: 100%|██████████| 171/171 [00:00<00:00, 392.41it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:56:01] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7867
+[Utility Check] Accuracy on Retain Set: 0.7048
+[Utility Check] RMSE on Retain Set: 0.4334
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7146, AUC: 0.7826, Mean Score: 0.4938
+         Mean Score (正例): 0.6568, Mean Score (负例): 0.3327
+[[原始模型] - MLP] ACC: 0.8974, AUC: 0.9347, Mean Score: 0.4889
+         Mean Score (正例): 0.8430, Mean Score (负例): 0.1392
+[[原始模型] - CDM-Attacker] ACC: 0.8919, AUC: 0.9389, Mean Score: 0.5011
+         Mean Score (正例): 0.8407, Mean Score (负例): 0.1657
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4774, AUC: 0.4878, Mean Score: 0.6192
+         Mean Score (正例): 0.6114, Mean Score (负例): 0.6270
+[[重训练模型] - MLP] ACC: 0.5132, AUC: 0.5313, Mean Score: 0.1437
+         Mean Score (正例): 0.1548, Mean Score (负例): 0.1327
+[[重训练模型] - CDM-Attacker] ACC: 0.5101, AUC: 0.5448, Mean Score: 0.1576
+         Mean Score (正例): 0.1672, Mean Score (负例): 0.1481
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6843, AUC: 0.7424, Mean Score: 0.4742
+         Mean Score (正例): 0.6174, Mean Score (负例): 0.3327
+[[遗忘模型] - MLP] ACC: 0.8958, AUC: 0.9412, Mean Score: 0.4879
+         Mean Score (正例): 0.8409, Mean Score (负例): 0.1392
+[[遗忘模型] - CDM-Attacker] ACC: 0.8911, AUC: 0.9437, Mean Score: 0.5006
+         Mean Score (正例): 0.8397, Mean Score (负例): 0.1657
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    25.6246 seconds
+Unlearning Time (T_unlearn):    1.8775 seconds (Method: gradient_ascent)
+
+Efficiency (Time Reduction Rate): 92.67%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 92.67% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.1 --ga_lr=5e-05 --ga_steps=5
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7828
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 39/141 [00:00<00:00, 386.60it/s]
+Eval:  56%|█████▌    | 79/141 [00:00<00:00, 390.29it/s]
+Eval:  84%|████████▍ | 119/141 [00:00<00:00, 391.62it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 391.21it/s]
+
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 40/141 [00:00<00:00, 391.82it/s]
+Eval:  57%|█████▋    | 80/141 [00:00<00:00, 392.35it/s]
+Eval:  85%|████████▌ | 120/141 [00:00<00:00, 393.34it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 393.24it/s]
+
+Eval:   0%|          | 0/141 [00:00<?, ?it/s]
+Eval:  28%|██▊       | 40/141 [00:00<00:00, 392.81it/s]
+Eval:  57%|█████▋    | 80/141 [00:00<00:00, 393.19it/s]
+Eval:  85%|████████▌ | 120/141 [00:00<00:00, 393.17it/s]
+Eval: 100%|██████████| 141/141 [00:00<00:00, 393.31it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:57:07] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7821
+[Utility Check] Accuracy on Retain Set: 0.6913
+[Utility Check] RMSE on Retain Set: 0.4436
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7025, AUC: 0.7731, Mean Score: 0.4902
+         Mean Score (正例): 0.6473, Mean Score (负例): 0.3337
+[[原始模型] - MLP] ACC: 0.8955, AUC: 0.9346, Mean Score: 0.4930
+         Mean Score (正例): 0.8393, Mean Score (负例): 0.1480
+[[原始模型] - CDM-Attacker] ACC: 0.8951, AUC: 0.9328, Mean Score: 0.5105
+         Mean Score (正例): 0.8442, Mean Score (负例): 0.1782
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4889, AUC: 0.4902, Mean Score: 0.5862
+         Mean Score (正例): 0.5807, Mean Score (负例): 0.5917
+[[重训练模型] - MLP] ACC: 0.4920, AUC: 0.4810, Mean Score: 0.1819
+         Mean Score (正例): 0.1765, Mean Score (负例): 0.1872
+[[重训练模型] - CDM-Attacker] ACC: 0.4998, AUC: 0.4872, Mean Score: 0.2314
+         Mean Score (正例): 0.2259, Mean Score (负例): 0.2369
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6854, AUC: 0.7487, Mean Score: 0.4710
+         Mean Score (正例): 0.6089, Mean Score (负例): 0.3337
+[[遗忘模型] - MLP] ACC: 0.8912, AUC: 0.9348, Mean Score: 0.4909
+         Mean Score (正例): 0.8352, Mean Score (负例): 0.1480
+[[遗忘模型] - CDM-Attacker] ACC: 0.8951, AUC: 0.9346, Mean Score: 0.5094
+         Mean Score (正例): 0.8420, Mean Score (负例): 0.1782
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    21.8195 seconds
+Unlearning Time (T_unlearn):    2.1680 seconds (Method: gradient_ascent)
+
+Efficiency (Time Reduction Rate): 90.06%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 90.06% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.01 --ga_lr=1e-05 --ga_steps=1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7980
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  41%|████      | 20/49 [00:00<00:00, 191.19it/s]
+Eval:  82%|████████▏ | 40/49 [00:00<00:00, 191.35it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 193.89it/s]
+
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  41%|████      | 20/49 [00:00<00:00, 191.81it/s]
+Eval:  82%|████████▏ | 40/49 [00:00<00:00, 191.77it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 194.19it/s]
+
+Eval:   0%|          | 0/49 [00:00<?, ?it/s]
+Eval:  41%|████      | 20/49 [00:00<00:00, 191.71it/s]
+Eval:  82%|████████▏ | 40/49 [00:00<00:00, 191.69it/s]
+Eval: 100%|██████████| 49/49 [00:00<00:00, 194.06it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [12:58:40] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[Utility Check] AUC on Retain Set: 0.7980
+[Utility Check] Accuracy on Retain Set: 0.7169
+[Utility Check] RMSE on Retain Set: 0.4282
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5582, AUC: 0.5647, Mean Score: 0.4806
+         Mean Score (正例): 0.5168, Mean Score (负例): 0.4442
+[[原始模型] - MLP] ACC: 0.7028, AUC: 0.7746, Mean Score: 0.4698
+         Mean Score (正例): 0.6220, Mean Score (负例): 0.3163
+[[原始模型] - CDM-Attacker] ACC: 0.6867, AUC: 0.7630, Mean Score: 0.5679
+         Mean Score (正例): 0.6391, Mean Score (负例): 0.4962
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5060, AUC: 0.4745, Mean Score: 0.4368
+         Mean Score (正例): 0.4279, Mean Score (负例): 0.4458
+[[重训练模型] - MLP] ACC: 0.5020, AUC: 0.5150, Mean Score: 0.3239
+         Mean Score (正例): 0.3290, Mean Score (负例): 0.3187
+[[重训练模型] - CDM-Attacker] ACC: 0.4900, AUC: 0.4514, Mean Score: 0.4887
+         Mean Score (正例): 0.4839, Mean Score (负例): 0.4936
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5422, AUC: 0.5540, Mean Score: 0.4758
+         Mean Score (正例): 0.5072, Mean Score (负例): 0.4442
+[[遗忘模型] - MLP] ACC: 0.7028, AUC: 0.7742, Mean Score: 0.4695
+         Mean Score (正例): 0.6215, Mean Score (负例): 0.3163
+[[遗忘模型] - CDM-Attacker] ACC: 0.6867, AUC: 0.7627, Mean Score: 0.5679
+         Mean Score (正例): 0.6389, Mean Score (负例): 0.4962
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    34.4770 seconds
+Unlearning Time (T_unlearn):    0.8529 seconds (Method: gradient_ascent)
+
+Efficiency (Time Reduction Rate): 97.53%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 97.53% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.05 --ga_lr=5e-05 --ga_steps=1
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7984
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  44%|████▍     | 19/43 [00:00<00:00, 188.03it/s]
+Eval:  88%|████████▊ | 38/43 [00:00<00:00, 188.62it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 191.20it/s]
+
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  44%|████▍     | 19/43 [00:00<00:00, 188.05it/s]
+Eval:  88%|████████▊ | 38/43 [00:00<00:00, 188.43it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 191.03it/s]
+
+Eval:   0%|          | 0/43 [00:00<?, ?it/s]
+Eval:  44%|████▍     | 19/43 [00:00<00:00, 188.54it/s]
+Eval:  88%|████████▊ | 38/43 [00:00<00:00, 188.52it/s]
+Eval: 100%|██████████| 43/43 [00:00<00:00, 191.11it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [13:00:20] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7984
+[Utility Check] Accuracy on Retain Set: 0.7175
+[Utility Check] RMSE on Retain Set: 0.4286
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5657, AUC: 0.5984, Mean Score: 0.5063
+         Mean Score (正例): 0.5495, Mean Score (负例): 0.4635
+[[原始模型] - MLP] ACC: 0.7443, AUC: 0.8027, Mean Score: 0.5086
+         Mean Score (正例): 0.6679, Mean Score (负例): 0.3510
+[[原始模型] - CDM-Attacker] ACC: 0.7577, AUC: 0.8191, Mean Score: 0.5163
+         Mean Score (正例): 0.6638, Mean Score (负例): 0.3704
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5067, AUC: 0.5027, Mean Score: 0.4823
+         Mean Score (正例): 0.4835, Mean Score (负例): 0.4810
+[[重训练模型] - MLP] ACC: 0.5224, AUC: 0.5361, Mean Score: 0.3494
+         Mean Score (正例): 0.3630, Mean Score (负例): 0.3360
+[[重训练模型] - CDM-Attacker] ACC: 0.5232, AUC: 0.5479, Mean Score: 0.3821
+         Mean Score (正例): 0.3943, Mean Score (负例): 0.3701
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5492, AUC: 0.5840, Mean Score: 0.5018
+         Mean Score (正例): 0.5405, Mean Score (负例): 0.4635
+[[遗忘模型] - MLP] ACC: 0.7443, AUC: 0.8040, Mean Score: 0.5084
+         Mean Score (正例): 0.6676, Mean Score (负例): 0.3510
+[[遗忘模型] - CDM-Attacker] ACC: 0.7569, AUC: 0.8181, Mean Score: 0.5158
+         Mean Score (正例): 0.6627, Mean Score (负例): 0.3704
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    41.8118 seconds
+Unlearning Time (T_unlearn):    0.9512 seconds (Method: gradient_ascent)
+
+Efficiency (Time Reduction Rate): 97.73%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 97.73% of the time compared to retraining.
+============================================================
+
+======================================================================
+实验参数: example_kancd.py --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.1 --ga_lr=1e-05 --ga_steps=3
+实验完成时间: (see log)
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7946
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  54%|█████▍    | 19/35 [00:00<00:00, 186.11it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 187.50it/s]
+
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  54%|█████▍    | 19/35 [00:00<00:00, 186.48it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 187.54it/s]
+
+Eval:   0%|          | 0/35 [00:00<?, ?it/s]
+Eval:  51%|█████▏    | 18/35 [00:00<00:00, 175.56it/s]
+Eval: 100%|██████████| 35/35 [00:00<00:00, 181.90it/s]
+/root/Chen/cd/envs/pycd_hml/lib/python3.8/site-packages/xgboost/core.py:158: UserWarning: [13:01:56] WARNING: /croot/xgboost-split_1724073744422/work/src/learner.cc:740: 
+Parameters: { "use_label_encoder" } are not used.
+
+  warnings.warn(smsg, UserWarning)
+[Utility Check] AUC on Retain Set: 0.7947
+[Utility Check] Accuracy on Retain Set: 0.7140
+[Utility Check] RMSE on Retain Set: 0.4306
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5686, AUC: 0.6030, Mean Score: 0.4915
+         Mean Score (正例): 0.5378, Mean Score (负例): 0.4450
+[[原始模型] - MLP] ACC: 0.7522, AUC: 0.7899, Mean Score: 0.5076
+         Mean Score (正例): 0.6653, Mean Score (负例): 0.3496
+[[原始模型] - CDM-Attacker] ACC: 0.7522, AUC: 0.7868, Mean Score: 0.5067
+         Mean Score (正例): 0.6553, Mean Score (负例): 0.3579
+
+######################################################################
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.5069, Mean Score: 0.4392
+         Mean Score (正例): 0.4398, Mean Score (负例): 0.4385
+[[重训练模型] - MLP] ACC: 0.5035, AUC: 0.5047, Mean Score: 0.3443
+         Mean Score (正例): 0.3448, Mean Score (负例): 0.3438
+[[重训练模型] - CDM-Attacker] ACC: 0.5051, AUC: 0.5086, Mean Score: 0.3440
+         Mean Score (正例): 0.3442, Mean Score (负例): 0.3438
+
+######################################################################
+
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5678, AUC: 0.5992, Mean Score: 0.4885
+         Mean Score (正例): 0.5320, Mean Score (负例): 0.4450
+[[遗忘模型] - MLP] ACC: 0.7490, AUC: 0.7884, Mean Score: 0.5065
+         Mean Score (正例): 0.6631, Mean Score (负例): 0.3496
+[[遗忘模型] - CDM-Attacker] ACC: 0.7510, AUC: 0.7856, Mean Score: 0.5061
+         Mean Score (正例): 0.6540, Mean Score (负例): 0.3579
+
+============================================================
+                    Unlearning Efficiency Summary
+============================================================
+Retraining Time (T_retrain):    35.2156 seconds
+Unlearning Time (T_unlearn):    1.2734 seconds (Method: gradient_ascent)
+
+Efficiency (Time Reduction Rate): 96.38%
+(Calculated as (1 - T_unlearn / T_retrain) * 100%)
+-> This means the unlearning method saved 96.38% of the time compared to retraining.
+============================================================
+

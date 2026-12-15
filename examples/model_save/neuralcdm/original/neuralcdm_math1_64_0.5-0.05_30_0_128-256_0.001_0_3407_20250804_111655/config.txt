@@ -1,0 +1,9 @@
+Experiment Configuration:
+Model: neuralcdm
+Dataset: math1
+hidden_dims: (128, 256)
+dropout: (0.5, 0.05)
+lr: 0.001
+batch_size: 64
+epochs: 30
+fold: 0

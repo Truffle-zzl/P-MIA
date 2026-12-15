@@ -1,0 +1,8 @@
+Experiment Configuration:
+Model: kscd
+Dataset: math1
+emb_dim: 30
+lr: 0.005
+batch_size: 32
+epochs: 30
+fold: 0

@@ -1,0 +1,33 @@
+2025-08-04 11:03:59,944 INFO    MainThread:19945 [wandb_setup.py:_flush():70] Current SDK version is 0.19.11
+2025-08-04 11:03:59,944 INFO    MainThread:19945 [wandb_setup.py:_flush():70] Configure stats pid to 19945
+2025-08-04 11:03:59,944 INFO    MainThread:19945 [wandb_setup.py:_flush():70] Loading settings from /Users/ioiith/.config/wandb/settings
+2025-08-04 11:03:59,944 INFO    MainThread:19945 [wandb_setup.py:_flush():70] Loading settings from /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb/settings
+2025-08-04 11:03:59,944 INFO    MainThread:19945 [wandb_setup.py:_flush():70] Loading settings from environment variables
+2025-08-04 11:03:59,944 INFO    MainThread:19945 [wandb_init.py:setup_run_log_directory():724] Logging user logs to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb/run-20250804_110359-utamfrds/logs/debug.log
+2025-08-04 11:03:59,944 INFO    MainThread:19945 [wandb_init.py:setup_run_log_directory():725] Logging internal logs to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb/run-20250804_110359-utamfrds/logs/debug-internal.log
+2025-08-04 11:03:59,944 INFO    MainThread:19945 [wandb_init.py:init():852] calling init triggers
+2025-08-04 11:03:59,944 INFO    MainThread:19945 [wandb_init.py:init():857] wandb.init called with sweep_config: {}
+config: {'_wandb': {}}
+2025-08-04 11:03:59,944 INFO    MainThread:19945 [wandb_init.py:init():893] starting backend
+2025-08-04 11:03:59,944 INFO    MainThread:19945 [wandb_init.py:init():897] sending inform_init request
+2025-08-04 11:03:59,960 INFO    MainThread:19945 [backend.py:_multiprocessing_setup():101] multiprocessing start_methods=spawn,fork,forkserver, using: spawn
+2025-08-04 11:03:59,960 INFO    MainThread:19945 [wandb_init.py:init():907] backend started and connected
+2025-08-04 11:03:59,962 INFO    MainThread:19945 [wandb_init.py:init():1005] updated telemetry
+2025-08-04 11:03:59,977 INFO    MainThread:19945 [wandb_init.py:init():1029] communicating run to backend with 90.0 second timeout
+2025-08-04 11:04:35,082 WARNING MainThread:19945 [wandb_init.py:init():1681] [no run ID] interrupted
+Traceback (most recent call last):
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/wandb/sdk/wandb_init.py", line 1677, in init
+    return wi.init(run_settings, run_config, run_printer)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/wandb/sdk/wandb_init.py", line 1055, in init
+    result = wait_with_progress(
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/wandb/sdk/mailbox/wait_with_progress.py", line 24, in wait_with_progress
+    return wait_all_with_progress(
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/wandb/sdk/mailbox/wait_with_progress.py", line 87, in wait_all_with_progress
+    return asyncio_compat.run(progress_loop_with_timeout)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/wandb/sdk/lib/asyncio_compat.py", line 30, in run
+    return future.result()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/concurrent/futures/_base.py", line 439, in result
+    self._condition.wait(timeout)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/threading.py", line 302, in wait
+    waiter.acquire()
+KeyboardInterrupt

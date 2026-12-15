@@ -1,0 +1,57 @@
+_wandb:
+    value:
+        cli_version: 0.19.11
+        m: []
+        python_version: 3.8.20
+        t:
+            "1":
+                - 1
+                - 5
+                - 53
+                - 55
+                - 76
+            "2":
+                - 1
+                - 5
+                - 53
+                - 55
+                - 76
+            "3":
+                - 23
+                - 55
+            "4": 3.8.20
+            "5": 0.19.11
+            "8":
+                - 5
+            "12": 0.19.11
+            "13": darwin-arm64
+batch_size:
+    value: 64
+dataset:
+    value: math1
+dropout:
+    value:
+        - 0.5
+        - 0.05
+dropout1:
+    value: 0.5
+dropout2:
+    value: 0.05
+epochs:
+    value: 30
+fold:
+    value: 0
+hidden_dims:
+    value:
+        - 128
+        - 256
+hidden_dims1:
+    value: 128
+hidden_dims2:
+    value: 256
+lr:
+    value: 0.001
+model_name:
+    value: neuralcdm
+seed:
+    value: 3407

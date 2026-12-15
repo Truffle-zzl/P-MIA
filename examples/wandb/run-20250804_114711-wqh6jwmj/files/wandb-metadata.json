@@ -1,0 +1,62 @@
+{
+  "os": "macOS-15.5-arm64-arm-64bit",
+  "python": "CPython 3.8.20",
+  "startedAt": "2025-08-04T03:47:11.728329Z",
+  "args": [
+    "--model_name=kancd",
+    "--dataset=math1",
+    "--hidden_dims1=256",
+    "--hidden_dims2=256",
+    "--emb_dim=15",
+    "--mf_type=ncf1",
+    "--lr=0.001",
+    "--batch_size=64",
+    "--epochs=30",
+    "--dropout1=0.3",
+    "--dropout2=0.5",
+    "--seed=3407",
+    "--importance_method=fim_diag",
+    "--enable_unlearning=1",
+    "--unlearn_ratio=0.05",
+    "--ssd_alpha=2.0",
+    "--ssd_lambda=0.1"
+  ],
+  "program": "example_kancd.py",
+  "codePath": "examples/example_kancd.py",
+  "git": {
+    "remote": "git@github.com:lycyhrc/PYCD.git",
+    "commit": "385eb810b237c8242151195948fc576fcb380fa4"
+  },
+  "email": "pippkith.0103@gmail.com",
+  "root": "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples",
+  "host": "192.168.0.109",
+  "executable": "/opt/anaconda3/envs/pycd/bin/python",
+  "codePathLocal": "example_kancd.py",
+  "cpu_count": 10,
+  "cpu_count_logical": 10,
+  "disk": {
+    "/": {
+      "total": "494384795648",
+      "used": "175674810368"
+    },
+    "/System/Volumes/Data": {
+      "total": "494384795648",
+      "used": "175674810368"
+    }
+  },
+  "memory": {
+    "total": "25769803776"
+  },
+  "cpu": {
+    "count": 10,
+    "countLogical": 10
+  },
+  "apple": {
+    "name": "Apple M4",
+    "ecpuCores": 6,
+    "pcpuCores": 4,
+    "gpuCores": 10,
+    "memoryGb": 24,
+    "ramTotalBytes": "25769803776"
+  }
+}

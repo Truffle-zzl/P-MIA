@@ -1,0 +1,11 @@
+{"time":"2025-08-04T11:11:56.691082+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb/run-20250804_111156-fuw950g8/logs/debug-core.log"}
+{"time":"2025-08-04T11:11:58.367493+08:00","level":"INFO","msg":"created new stream","id":"fuw950g8"}
+{"time":"2025-08-04T11:11:58.367644+08:00","level":"INFO","msg":"stream: started","id":"fuw950g8"}
+{"time":"2025-08-04T11:11:58.367661+08:00","level":"INFO","msg":"handler: started","stream_id":"fuw950g8"}
+{"time":"2025-08-04T11:11:58.367692+08:00","level":"INFO","msg":"sender: started","stream_id":"fuw950g8"}
+{"time":"2025-08-04T11:11:58.367735+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"fuw950g8"}
+{"time":"2025-08-04T11:11:59.007338+08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2025-08-04T11:12:00.493936+08:00","level":"INFO","msg":"stream: closing","id":"fuw950g8"}
+{"time":"2025-08-04T11:12:00.493962+08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2025-08-04T11:12:00.494087+08:00","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2025-08-04T11:12:02.405982+08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}

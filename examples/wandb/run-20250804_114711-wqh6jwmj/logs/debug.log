@@ -1,0 +1,23 @@
+2025-08-04 11:47:11,694 INFO    MainThread:29046 [wandb_setup.py:_flush():70] Current SDK version is 0.19.11
+2025-08-04 11:47:11,694 INFO    MainThread:29046 [wandb_setup.py:_flush():70] Configure stats pid to 29046
+2025-08-04 11:47:11,694 INFO    MainThread:29046 [wandb_setup.py:_flush():70] Loading settings from /Users/ioiith/.config/wandb/settings
+2025-08-04 11:47:11,694 INFO    MainThread:29046 [wandb_setup.py:_flush():70] Loading settings from /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb/settings
+2025-08-04 11:47:11,695 INFO    MainThread:29046 [wandb_setup.py:_flush():70] Loading settings from environment variables
+2025-08-04 11:47:11,695 INFO    MainThread:29046 [wandb_init.py:setup_run_log_directory():724] Logging user logs to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb/run-20250804_114711-wqh6jwmj/logs/debug.log
+2025-08-04 11:47:11,695 INFO    MainThread:29046 [wandb_init.py:setup_run_log_directory():725] Logging internal logs to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb/run-20250804_114711-wqh6jwmj/logs/debug-internal.log
+2025-08-04 11:47:11,695 INFO    MainThread:29046 [wandb_init.py:init():852] calling init triggers
+2025-08-04 11:47:11,695 INFO    MainThread:29046 [wandb_init.py:init():857] wandb.init called with sweep_config: {}
+config: {'_wandb': {}}
+2025-08-04 11:47:11,695 INFO    MainThread:29046 [wandb_init.py:init():893] starting backend
+2025-08-04 11:47:11,695 INFO    MainThread:29046 [wandb_init.py:init():897] sending inform_init request
+2025-08-04 11:47:11,727 INFO    MainThread:29046 [backend.py:_multiprocessing_setup():101] multiprocessing start_methods=spawn,fork,forkserver, using: spawn
+2025-08-04 11:47:11,727 INFO    MainThread:29046 [wandb_init.py:init():907] backend started and connected
+2025-08-04 11:47:11,732 INFO    MainThread:29046 [wandb_init.py:init():1005] updated telemetry
+2025-08-04 11:47:11,750 INFO    MainThread:29046 [wandb_init.py:init():1029] communicating run to backend with 90.0 second timeout
+2025-08-04 11:47:14,931 INFO    MainThread:29046 [wandb_init.py:init():1104] starting run threads in backend
+2025-08-04 11:47:15,024 INFO    MainThread:29046 [wandb_run.py:_console_start():2573] atexit reg
+2025-08-04 11:47:15,024 INFO    MainThread:29046 [wandb_run.py:_redirect():2421] redirect: wrap_raw
+2025-08-04 11:47:15,024 INFO    MainThread:29046 [wandb_run.py:_redirect():2490] Wrapping output streams.
+2025-08-04 11:47:15,024 INFO    MainThread:29046 [wandb_run.py:_redirect():2513] Redirects installed.
+2025-08-04 11:47:15,026 INFO    MainThread:29046 [wandb_init.py:init():1150] run started, returning control to user process
+2025-08-04 11:47:15,402 INFO    MainThread:29046 [wandb_run.py:_config_callback():1436] config_cb None None {'dataset': 'math1', 'fold': 0, 'seed': 3407, 'model_name': 'kancd', 'hidden_dims1': 256, 'hidden_dims2': 256, 'dropout1': 0.3, 'dropout2': 0.5, 'emb_dim': 15, 'lr': 0.001, 'batch_size': 64, 'epochs': 30, 'hidden_dims': [256, 256], 'dropout': [0.3, 0.5], 'mf_type': 'ncf1'}

@@ -1,0 +1,1 @@
+{"_timestamp":1.754279419064094e+09,"test_rmse":0.4505537651820708,"_runtime":6.753888,"_step":6,"ckpt_path":"/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/retrain/kscd_math1_32_30_30_0_0.005_0_3407_20250804_115014/model.pth","test_auc":0.7197445334487984,"_wandb":{"runtime":6},"test_acc":0.676056338028169,"epoch":6}

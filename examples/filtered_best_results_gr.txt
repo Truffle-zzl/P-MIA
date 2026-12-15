@@ -1,0 +1,507 @@
+# Best results from files: final_experiment_summary.txt
+# Filtering criteria: Minimum of (abs(AUC_diff) + abs(ACC_diff)) against Retrained model.
+
+======================================================================
+实验参数: --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.01 --ga_lr=1e-05 --ga_steps=1
+实验开始时间: Wed Jul 16 00:13:14 CST 2025
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7025, Test Accuracy: 0.6364, Test RMSE: 0.5070
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+AUC: 0.8613, Accuracy: 0.8042, RMSE: 0.3895
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7381, AUC: 0.8511, Mean Score: 0.5338
+         Mean Score (正例): 0.7120, Mean Score (负例): 0.3378
+[[原始模型] - MLP] ACC: 0.5714, AUC: 0.8250, Mean Score: 0.8060
+         Mean Score (正例): 0.8514, Mean Score (负例): 0.7561
+--
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7381, AUC: 0.8511, Mean Score: 0.5338
+         Mean Score (正例): 0.7120, Mean Score (负例): 0.3378
+[[原始模型] - MLP] ACC: 0.5714, AUC: 0.8250, Mean Score: 0.8060
+         Mean Score (正例): 0.8514, Mean Score (负例): 0.7561
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5476, AUC: 0.4875, Mean Score: 0.4314
+         Mean Score (正例): 0.4331, Mean Score (负例): 0.4296
+[[重训练模型] - MLP] ACC: 0.4762, AUC: 0.3636, Mean Score: 0.6842
+         Mean Score (正例): 0.6234, Mean Score (负例): 0.7510
+--
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5476, AUC: 0.4875, Mean Score: 0.4314
+         Mean Score (正例): 0.4331, Mean Score (负例): 0.4296
+[[重训练模型] - MLP] ACC: 0.4762, AUC: 0.3636, Mean Score: 0.6842
+         Mean Score (正例): 0.6234, Mean Score (负例): 0.7510
+}
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.7381, AUC: 0.8511, Mean Score: 0.5338
+         Mean Score (正例): 0.7120, Mean Score (负例): 0.3378
+[[遗忘模型] - MLP] ACC: 0.5714, AUC: 0.8250, Mean Score: 0.8060
+         Mean Score (正例): 0.8515, Mean Score (负例): 0.7561
+--
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.7381, AUC: 0.8511, Mean Score: 0.5338
+         Mean Score (正例): 0.7120, Mean Score (负例): 0.3378
+[[遗忘模型] - MLP] ACC: 0.5714, AUC: 0.8250, Mean Score: 0.8060
+         Mean Score (正例): 0.8515, Mean Score (负例): 0.7561
+}
+
+
+======================================================================
+实验参数: --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.05 --ga_lr=0.0001 --ga_steps=5
+实验开始时间: Wed Jul 16 00:12:16 CST 2025
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.6229, Test Accuracy: 0.5495, Test RMSE: 0.5298
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+AUC: 0.8627, Accuracy: 0.8091, RMSE: 0.3934
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6323, AUC: 0.7268, Mean Score: 0.4679
+         Mean Score (正例): 0.6094, Mean Score (负例): 0.3277
+[[原始模型] - MLP] ACC: 0.8296, AUC: 0.9286, Mean Score: 0.5037
+         Mean Score (正例): 0.8415, Mean Score (负例): 0.1690
+--
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6323, AUC: 0.7268, Mean Score: 0.4679
+         Mean Score (正例): 0.6094, Mean Score (负例): 0.3277
+[[原始模型] - MLP] ACC: 0.8296, AUC: 0.9286, Mean Score: 0.5037
+         Mean Score (正例): 0.8415, Mean Score (负例): 0.1690
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5471, AUC: 0.5322, Mean Score: 0.3394
+         Mean Score (正例): 0.3708, Mean Score (负例): 0.3083
+[[重训练模型] - MLP] ACC: 0.5247, AUC: 0.6002, Mean Score: 0.2167
+         Mean Score (正例): 0.2655, Mean Score (负例): 0.1684
+--
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5471, AUC: 0.5322, Mean Score: 0.3394
+         Mean Score (正例): 0.3708, Mean Score (负例): 0.3083
+[[重训练模型] - MLP] ACC: 0.5247, AUC: 0.6002, Mean Score: 0.2167
+         Mean Score (正例): 0.2655, Mean Score (负例): 0.1684
+}
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6368, AUC: 0.6997, Mean Score: 0.4601
+         Mean Score (正例): 0.5936, Mean Score (负例): 0.3277
+[[遗忘模型] - MLP] ACC: 0.8341, AUC: 0.9325, Mean Score: 0.5080
+         Mean Score (正例): 0.8501, Mean Score (负例): 0.1690
+--
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6368, AUC: 0.6997, Mean Score: 0.4601
+         Mean Score (正例): 0.5936, Mean Score (负例): 0.3277
+[[遗忘模型] - MLP] ACC: 0.8341, AUC: 0.9325, Mean Score: 0.5080
+         Mean Score (正例): 0.8501, Mean Score (负例): 0.1690
+}
+
+
+======================================================================
+实验参数: --hidden_dims2=64 --model_name=kancd --lr=0.0005 --hidden_dims1=512 --dataset=frcsub --emb_dim=30  --dropout2=0.3 --epochs=30  --batch_size=32 --dropout1=0.3 --mf_type=mf --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.1 --ga_lr=0.0001 --ga_steps=5
+实验开始时间: Wed Jul 16 00:02:40 CST 2025
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7133, Test Accuracy: 0.7018, Test RMSE: 0.4816
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+AUC: 0.8629, Accuracy: 0.7979, RMSE: 0.3995
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6989, AUC: 0.7604, Mean Score: 0.5060
+         Mean Score (正例): 0.6736, Mean Score (负例): 0.3376
+[[原始模型] - MLP] ACC: 0.8813, AUC: 0.9558, Mean Score: 0.5296
+         Mean Score (正例): 0.9124, Mean Score (负例): 0.1450
+--
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6989, AUC: 0.7604, Mean Score: 0.5060
+         Mean Score (正例): 0.6736, Mean Score (负例): 0.3376
+[[原始模型] - MLP] ACC: 0.8813, AUC: 0.9558, Mean Score: 0.5296
+         Mean Score (正例): 0.9124, Mean Score (负例): 0.1450
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5077, AUC: 0.5138, Mean Score: 0.3480
+         Mean Score (正例): 0.3531, Mean Score (负例): 0.3430
+[[重训练模型] - MLP] ACC: 0.5253, AUC: 0.4991, Mean Score: 0.1653
+         Mean Score (正例): 0.1929, Mean Score (负例): 0.1377
+--
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5077, AUC: 0.5138, Mean Score: 0.3480
+         Mean Score (正例): 0.3531, Mean Score (负例): 0.3430
+[[重训练模型] - MLP] ACC: 0.5253, AUC: 0.4991, Mean Score: 0.1653
+         Mean Score (正例): 0.1929, Mean Score (负例): 0.1377
+}
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6725, AUC: 0.7328, Mean Score: 0.4897
+         Mean Score (正例): 0.6411, Mean Score (负例): 0.3376
+[[遗忘模型] - MLP] ACC: 0.8769, AUC: 0.9522, Mean Score: 0.5239
+         Mean Score (正例): 0.9011, Mean Score (负例): 0.1450
+--
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6725, AUC: 0.7328, Mean Score: 0.4897
+         Mean Score (正例): 0.6411, Mean Score (负例): 0.3376
+[[遗忘模型] - MLP] ACC: 0.8769, AUC: 0.9522, Mean Score: 0.5239
+         Mean Score (正例): 0.9011, Mean Score (负例): 0.1450
+}
+
+
+======================================================================
+实验参数: --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.01 --ga_lr=0.0001 --ga_steps=1
+实验开始时间: Tue Jul 15 22:57:44 CST 2025
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7402, Test Accuracy: 0.7480, Test RMSE: 0.4375
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+AUC: 0.7883, Accuracy: 0.7171, RMSE: 0.4304
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6260, AUC: 0.6574, Mean Score: 0.4747
+         Mean Score (正例): 0.5743, Mean Score (负例): 0.3752
+[[原始模型] - MLP] ACC: 0.9331, AUC: 0.9526, Mean Score: 0.5178
+         Mean Score (正例): 0.8828, Mean Score (负例): 0.1528
+--
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.6260, AUC: 0.6574, Mean Score: 0.4747
+         Mean Score (正例): 0.5743, Mean Score (负例): 0.3752
+[[原始模型] - MLP] ACC: 0.9331, AUC: 0.9526, Mean Score: 0.5178
+         Mean Score (正例): 0.8828, Mean Score (负例): 0.1528
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.4743, Mean Score: 0.4504
+         Mean Score (正例): 0.4409, Mean Score (负例): 0.4598
+[[重训练模型] - MLP] ACC: 0.4843, AUC: 0.5190, Mean Score: 0.1566
+         Mean Score (正例): 0.1565, Mean Score (负例): 0.1566
+--
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.4743, Mean Score: 0.4504
+         Mean Score (正例): 0.4409, Mean Score (负例): 0.4598
+[[重训练模型] - MLP] ACC: 0.4843, AUC: 0.5190, Mean Score: 0.1566
+         Mean Score (正例): 0.1565, Mean Score (负例): 0.1566
+}
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6024, AUC: 0.6222, Mean Score: 0.4569
+         Mean Score (正例): 0.5386, Mean Score (负例): 0.3752
+[[遗忘模型] - MLP] ACC: 0.9331, AUC: 0.9522, Mean Score: 0.5182
+         Mean Score (正例): 0.8837, Mean Score (负例): 0.1528
+--
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6024, AUC: 0.6222, Mean Score: 0.4569
+         Mean Score (正例): 0.5386, Mean Score (负例): 0.3752
+[[遗忘模型] - MLP] ACC: 0.9331, AUC: 0.9522, Mean Score: 0.5182
+         Mean Score (正例): 0.8837, Mean Score (负例): 0.1528
+}
+
+
+======================================================================
+实验参数: --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.05 --ga_lr=5e-05 --ga_steps=5
+实验开始时间: Tue Jul 15 22:45:20 CST 2025
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7180, Test Accuracy: 0.6588, Test RMSE: 0.4549
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+AUC: 0.7867, Accuracy: 0.7048, RMSE: 0.4334
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7146, AUC: 0.7826, Mean Score: 0.4938
+         Mean Score (正例): 0.6568, Mean Score (负例): 0.3327
+[[原始模型] - MLP] ACC: 0.8974, AUC: 0.9347, Mean Score: 0.4889
+         Mean Score (正例): 0.8430, Mean Score (负例): 0.1392
+--
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7146, AUC: 0.7826, Mean Score: 0.4938
+         Mean Score (正例): 0.6568, Mean Score (负例): 0.3327
+[[原始模型] - MLP] ACC: 0.8974, AUC: 0.9347, Mean Score: 0.4889
+         Mean Score (正例): 0.8430, Mean Score (负例): 0.1392
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4774, AUC: 0.4878, Mean Score: 0.6192
+         Mean Score (正例): 0.6114, Mean Score (负例): 0.6270
+[[重训练模型] - MLP] ACC: 0.5132, AUC: 0.5313, Mean Score: 0.1437
+         Mean Score (正例): 0.1548, Mean Score (负例): 0.1327
+--
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4774, AUC: 0.4878, Mean Score: 0.6192
+         Mean Score (正例): 0.6114, Mean Score (负例): 0.6270
+[[重训练模型] - MLP] ACC: 0.5132, AUC: 0.5313, Mean Score: 0.1437
+         Mean Score (正例): 0.1548, Mean Score (负例): 0.1327
+}
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6843, AUC: 0.7424, Mean Score: 0.4742
+         Mean Score (正例): 0.6174, Mean Score (负例): 0.3327
+[[遗忘模型] - MLP] ACC: 0.8958, AUC: 0.9412, Mean Score: 0.4879
+         Mean Score (正例): 0.8409, Mean Score (负例): 0.1392
+--
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6843, AUC: 0.7424, Mean Score: 0.4742
+         Mean Score (正例): 0.6174, Mean Score (负例): 0.3327
+[[遗忘模型] - MLP] ACC: 0.8958, AUC: 0.9412, Mean Score: 0.4879
+         Mean Score (正例): 0.8409, Mean Score (负例): 0.1392
+}
+
+
+======================================================================
+实验参数: --hidden_dims2=256 --model_name=kancd --lr=0.001 --hidden_dims1=256 --dataset=math1 --emb_dim=15 --dropout2=0.5 --epochs=30 --batch_size=64 --dropout1=0.3 --mf_type=ncf1 --seed=3407 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.1 --ga_lr=5e-05 --ga_steps=5
+实验开始时间: Tue Jul 15 22:34:06 CST 2025
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7392, Test Accuracy: 0.6656, Test RMSE: 0.4495
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+AUC: 0.7821, Accuracy: 0.6913, RMSE: 0.4436
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7025, AUC: 0.7731, Mean Score: 0.4902
+         Mean Score (正例): 0.6473, Mean Score (负例): 0.3337
+[[原始模型] - MLP] ACC: 0.8955, AUC: 0.9346, Mean Score: 0.4930
+         Mean Score (正例): 0.8393, Mean Score (负例): 0.1480
+--
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.7025, AUC: 0.7731, Mean Score: 0.4902
+         Mean Score (正例): 0.6473, Mean Score (负例): 0.3337
+[[原始模型] - MLP] ACC: 0.8955, AUC: 0.9346, Mean Score: 0.4930
+         Mean Score (正例): 0.8393, Mean Score (负例): 0.1480
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4889, AUC: 0.4902, Mean Score: 0.5862
+         Mean Score (正例): 0.5807, Mean Score (负例): 0.5917
+[[重训练模型] - MLP] ACC: 0.4920, AUC: 0.4810, Mean Score: 0.1819
+         Mean Score (正例): 0.1765, Mean Score (负例): 0.1872
+--
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.4889, AUC: 0.4902, Mean Score: 0.5862
+         Mean Score (正例): 0.5807, Mean Score (负例): 0.5917
+[[重训练模型] - MLP] ACC: 0.4920, AUC: 0.4810, Mean Score: 0.1819
+         Mean Score (正例): 0.1765, Mean Score (负例): 0.1872
+}
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6854, AUC: 0.7487, Mean Score: 0.4710
+         Mean Score (正例): 0.6089, Mean Score (负例): 0.3337
+[[遗忘模型] - MLP] ACC: 0.8912, AUC: 0.9348, Mean Score: 0.4909
+         Mean Score (正例): 0.8352, Mean Score (负例): 0.1480
+--
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.6854, AUC: 0.7487, Mean Score: 0.4710
+         Mean Score (正例): 0.6089, Mean Score (负例): 0.3337
+[[遗忘模型] - MLP] ACC: 0.8912, AUC: 0.9348, Mean Score: 0.4909
+         Mean Score (正例): 0.8352, Mean Score (负例): 0.1480
+}
+
+
+======================================================================
+实验参数: --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.01 --ga_lr=1e-05 --ga_steps=1
+实验开始时间: Tue Jul 15 23:38:15 CST 2025
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.8069, Test Accuracy: 0.7200, Test RMSE: 0.4238
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+AUC: 0.7980, Accuracy: 0.7169, RMSE: 0.4282
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5582, AUC: 0.5647, Mean Score: 0.4806
+         Mean Score (正例): 0.5168, Mean Score (负例): 0.4442
+[[原始模型] - MLP] ACC: 0.7028, AUC: 0.7746, Mean Score: 0.4698
+         Mean Score (正例): 0.6220, Mean Score (负例): 0.3163
+--
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5582, AUC: 0.5647, Mean Score: 0.4806
+         Mean Score (正例): 0.5168, Mean Score (负例): 0.4442
+[[原始模型] - MLP] ACC: 0.7028, AUC: 0.7746, Mean Score: 0.4698
+         Mean Score (正例): 0.6220, Mean Score (负例): 0.3163
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5060, AUC: 0.4745, Mean Score: 0.4368
+         Mean Score (正例): 0.4279, Mean Score (负例): 0.4458
+[[重训练模型] - MLP] ACC: 0.5020, AUC: 0.5150, Mean Score: 0.3239
+         Mean Score (正例): 0.3290, Mean Score (负例): 0.3187
+--
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5060, AUC: 0.4745, Mean Score: 0.4368
+         Mean Score (正例): 0.4279, Mean Score (负例): 0.4458
+[[重训练模型] - MLP] ACC: 0.5020, AUC: 0.5150, Mean Score: 0.3239
+         Mean Score (正例): 0.3290, Mean Score (负例): 0.3187
+}
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5422, AUC: 0.5540, Mean Score: 0.4758
+         Mean Score (正例): 0.5072, Mean Score (负例): 0.4442
+[[遗忘模型] - MLP] ACC: 0.7028, AUC: 0.7742, Mean Score: 0.4695
+         Mean Score (正例): 0.6215, Mean Score (负例): 0.3163
+--
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5422, AUC: 0.5540, Mean Score: 0.4758
+         Mean Score (正例): 0.5072, Mean Score (负例): 0.4442
+[[遗忘模型] - MLP] ACC: 0.7028, AUC: 0.7742, Mean Score: 0.4695
+         Mean Score (正例): 0.6215, Mean Score (负例): 0.3163
+}
+
+
+======================================================================
+实验参数: --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.05 --ga_lr=5e-05 --ga_steps=1
+实验开始时间: Tue Jul 15 23:22:52 CST 2025
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7176, Test Accuracy: 0.6456, Test RMSE: 0.4638
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+AUC: 0.7984, Accuracy: 0.7175, RMSE: 0.4286
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5657, AUC: 0.5984, Mean Score: 0.5063
+         Mean Score (正例): 0.5495, Mean Score (负例): 0.4635
+[[原始模型] - MLP] ACC: 0.7443, AUC: 0.8027, Mean Score: 0.5086
+         Mean Score (正例): 0.6679, Mean Score (负例): 0.3510
+--
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5657, AUC: 0.5984, Mean Score: 0.5063
+         Mean Score (正例): 0.5495, Mean Score (负例): 0.4635
+[[原始模型] - MLP] ACC: 0.7443, AUC: 0.8027, Mean Score: 0.5086
+         Mean Score (正例): 0.6679, Mean Score (负例): 0.3510
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5067, AUC: 0.5027, Mean Score: 0.4823
+         Mean Score (正例): 0.4835, Mean Score (负例): 0.4810
+[[重训练模型] - MLP] ACC: 0.5224, AUC: 0.5361, Mean Score: 0.3494
+         Mean Score (正例): 0.3630, Mean Score (负例): 0.3360
+--
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5067, AUC: 0.5027, Mean Score: 0.4823
+         Mean Score (正例): 0.4835, Mean Score (负例): 0.4810
+[[重训练模型] - MLP] ACC: 0.5224, AUC: 0.5361, Mean Score: 0.3494
+         Mean Score (正例): 0.3630, Mean Score (负例): 0.3360
+}
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5492, AUC: 0.5840, Mean Score: 0.5018
+         Mean Score (正例): 0.5405, Mean Score (负例): 0.4635
+[[遗忘模型] - MLP] ACC: 0.7443, AUC: 0.8040, Mean Score: 0.5084
+         Mean Score (正例): 0.6676, Mean Score (负例): 0.3510
+--
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5492, AUC: 0.5840, Mean Score: 0.5018
+         Mean Score (正例): 0.5405, Mean Score (负例): 0.4635
+[[遗忘模型] - MLP] ACC: 0.7443, AUC: 0.8040, Mean Score: 0.5084
+         Mean Score (正例): 0.6676, Mean Score (负例): 0.3510
+}
+
+
+======================================================================
+实验参数: --hidden_dims2=128 --model_name=kancd --lr=0.0001 --hidden_dims1=256 --dataset=math2 --emb_dim=30  --dropout2=0.05 --epochs=30 --batch_size=256 --dropout1=0.05 --mf_type=ncf1 --seed=42 --enable_unlearning=1 --importance_method=gradient_ascent --unlearn_ratio=0.1 --ga_lr=1e-05 --ga_steps=3
+实验开始时间: Tue Jul 15 23:03:32 CST 2025
+======================================================================
+
+********** Model Predictions (Original Model Test) **********
+Fold 0 Test AUC: 0.7600, Test Accuracy: 0.6693, Test RMSE: 0.4453
+
+********** Utility Predictions (Unlearned Model on Retain Set) **********
+AUC: 0.7947, Accuracy: 0.7140, RMSE: 0.4306
+
+------------------------- MIA Results -------------------------
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5686, AUC: 0.6030, Mean Score: 0.4915
+         Mean Score (正例): 0.5378, Mean Score (负例): 0.4450
+[[原始模型] - MLP] ACC: 0.7522, AUC: 0.7899, Mean Score: 0.5076
+         Mean Score (正例): 0.6653, Mean Score (负例): 0.3496
+--
+### 评估对象 1: 原始模型 (ORIGINAL MODEL) ###
+######################################################################
+[[原始模型] - XGBoost] ACC: 0.5686, AUC: 0.6030, Mean Score: 0.4915
+         Mean Score (正例): 0.5378, Mean Score (负例): 0.4450
+[[原始模型] - MLP] ACC: 0.7522, AUC: 0.7899, Mean Score: 0.5076
+         Mean Score (正例): 0.6653, Mean Score (负例): 0.3496
+
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.5069, Mean Score: 0.4392
+         Mean Score (正例): 0.4398, Mean Score (负例): 0.4385
+[[重训练模型] - MLP] ACC: 0.5035, AUC: 0.5047, Mean Score: 0.3443
+         Mean Score (正例): 0.3448, Mean Score (负例): 0.3438
+--
+### 评估对象 2: 重训练模型 (RETRAINED MODEL) ###
+######################################################################
+[[重训练模型] - XGBoost] ACC: 0.5039, AUC: 0.5069, Mean Score: 0.4392
+         Mean Score (正例): 0.4398, Mean Score (负例): 0.4385
+[[重训练模型] - MLP] ACC: 0.5035, AUC: 0.5047, Mean Score: 0.3443
+         Mean Score (正例): 0.3448, Mean Score (负例): 0.3438
+}
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5678, AUC: 0.5992, Mean Score: 0.4885
+         Mean Score (正例): 0.5320, Mean Score (负例): 0.4450
+[[遗忘模型] - MLP] ACC: 0.7490, AUC: 0.7884, Mean Score: 0.5065
+         Mean Score (正例): 0.6631, Mean Score (负例): 0.3496
+--
+### 评估对象 3: 遗忘模型 (UNLEARNED MODEL) ###
+######################################################################
+[[遗忘模型] - XGBoost] ACC: 0.5678, AUC: 0.5992, Mean Score: 0.4885
+         Mean Score (正例): 0.5320, Mean Score (负例): 0.4450
+[[遗忘模型] - MLP] ACC: 0.7490, AUC: 0.7884, Mean Score: 0.5065
+         Mean Score (正例): 0.6631, Mean Score (负例): 0.3496
+}
+
+

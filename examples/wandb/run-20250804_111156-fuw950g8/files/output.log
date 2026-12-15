@@ -1,0 +1,53 @@
+Wandb: PROJECT 'pycd-neuralcdm', RUN 'ancient-fog-1'
+[Unlearning] 正在划分用户数据集...
+数据划分完成：
+总用户数: 4209
+成员集: 3579；test_nm_train: 210；test_nm_eval: 210；test_forget: 210
+Training config: model=neuralcdm, dataset=math1, device=cpu, fold=0
+Wandb tracking: enabled, project=pycd-neuralcdm, run=ancient-fog-1
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_expect_nm_forget.csv 加载 10918 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_train.csv 加载 643 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_forget.csv 加载 639 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_eval.csv 加载 647 条记录。
+record hyperparams to wandb: dataset, fold, seed, model_name, hidden_dims1, hidden_dims2, dropout1, dropout2, lr, batch_size, epochs, hidden_dims, dropout
+Model save to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_111159/model.pth
+Train: 100%|████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1150.97it/s]
+Eval: 100%|█████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2502.18it/s]
+[Epoch 1] Train Loss: 4.9203, Val Metric: 0.5259947141776109
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_111159/model.pth
+Train: 100%|████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1208.53it/s]
+Eval:  57%|████████████████████████████████████████████▊                                 | 81/141 [00:00<00:00, 2462.82it/s]
+Traceback (most recent call last):
+  File "example_neuralcdm.py", line 62, in <module>
+    main(params1)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_train_test.py", line 1015, in main
+    best_valid_auc, best_epoch = trainer.fit(
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_utils.py", line 347, in fit
+    val_metric = self.trainer.eval_epoch(val_loader, metrics_fn, extra_inputs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/train/trainer.py", line 93, in eval_epoch
+    for batch in tqdm(dataloader, desc='Eval'):
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/tqdm/std.py", line 1181, in __iter__
+    for obj in iterable:
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/utils/data/dataloader.py", line 630, in __next__
+    data = self._next_data()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/utils/data/dataloader.py", line 673, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "example_neuralcdm.py", line 62, in <module>
+    main(params1)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_train_test.py", line 1015, in main
+    best_valid_auc, best_epoch = trainer.fit(
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_utils.py", line 347, in fit
+    val_metric = self.trainer.eval_epoch(val_loader, metrics_fn, extra_inputs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/train/trainer.py", line 93, in eval_epoch
+    for batch in tqdm(dataloader, desc='Eval'):
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/tqdm/std.py", line 1181, in __iter__
+    for obj in iterable:
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/utils/data/dataloader.py", line 630, in __next__
+    data = self._next_data()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/utils/data/dataloader.py", line 673, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+KeyboardInterrupt

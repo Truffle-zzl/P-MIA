@@ -1,0 +1,81 @@
+Wandb: PROJECT 'pycd-kscd', RUN 'vivid-dream-12'
+[Unlearning] 正在划分用户数据集...
+数据划分完成：
+总用户数: 4209
+成员集: 3579；test_nm_train: 210；test_nm_eval: 210；test_forget: 210
+Training config: model=kscd, dataset=math1, device=cpu, fold=0
+Wandb tracking: enabled, project=pycd-kscd, run=vivid-dream-12
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_expect_nm_forget.csv 加载 10918 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_train.csv 加载 643 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_forget.csv 加载 639 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_eval.csv 加载 647 条记录。
+record hyperparams to wandb: dataset, fold, seed, model_name, emb_dim, lr, batch_size, epochs
+Model save to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_113756/model.pth
+Train: 100%|██████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1624.38it/s]
+Eval: 100%|█████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 4201.25it/s]
+[Epoch 1] Train Loss: 0.5974, Val Metric: 0.7427742398226433
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_113756/model.pth
+Train: 100%|██████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1660.67it/s]
+Eval: 100%|█████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 4077.97it/s]
+[Epoch 2] Train Loss: 0.5458, Val Metric: 0.7446353199761266
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_113756/model.pth
+Train:  61%|█████████████████████████████████▌                     | 693/1134 [00:00<00:00, 1661.71it/s]
+Traceback (most recent call last):
+  File "example_kscd.py", line 59, in <module>
+    main(params1)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_train_test.py", line 845, in main
+    best_valid_auc, best_epoch = trainer.fit(
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_utils.py", line 346, in fit
+    train_loss = self.trainer.train_epoch(train_loader, extra_inputs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/train/trainer.py", line 73, in train_epoch
+    self.optimizer.step()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/optimizer.py", line 484, in wrapper
+    out = func(*args, **kwargs)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/optimizer.py", line 89, in _use_grad
+    ret = func(self, *args, **kwargs)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/adam.py", line 226, in step
+    adam(
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/optimizer.py", line 161, in maybe_fallback
+    return func(*args, **kwargs)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/adam.py", line 766, in adam
+    func(
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/adam.py", line 433, in _single_tensor_adam
+    param.addcdiv_(exp_avg, denom, value=-step_size)
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "example_kscd.py", line 59, in <module>
+    main(params1)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_train_test.py", line 845, in main
+    best_valid_auc, best_epoch = trainer.fit(
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_utils.py", line 346, in fit
+    train_loss = self.trainer.train_epoch(train_loader, extra_inputs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/train/trainer.py", line 73, in train_epoch
+    self.optimizer.step()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/optimizer.py", line 484, in wrapper
+    out = func(*args, **kwargs)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/optimizer.py", line 89, in _use_grad
+    ret = func(self, *args, **kwargs)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/adam.py", line 226, in step
+    adam(
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/optimizer.py", line 161, in maybe_fallback
+    return func(*args, **kwargs)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/adam.py", line 766, in adam
+    func(
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/optim/adam.py", line 433, in _single_tensor_adam
+    param.addcdiv_(exp_avg, denom, value=-step_size)
+KeyboardInterrupt
+Error in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/wandb/sdk/lib/service_connection.py", line 94, in teardown_atexit
+    conn.teardown(hooks.exit_code)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/wandb/sdk/lib/service_connection.py", line 226, in teardown
+    self._router.join()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/wandb/sdk/interface/router.py", line 75, in join
+    self._thread.join()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/threading.py", line 1011, in join
+    self._wait_for_tstate_lock()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/threading.py", line 1027, in _wait_for_tstate_lock
+    elif lock.acquire(block, timeout):
+KeyboardInterrupt

@@ -1,0 +1,1 @@
+{"epoch":16,"_timestamp":1.754277812935756e+09,"_runtime":11.596672,"test_auc":0.7788672563620043,"_step":16,"test_acc":0.7002198204799414,"ckpt_path":"/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth","test_rmse":0.4386461084731861,"_wandb":{"runtime":11}}

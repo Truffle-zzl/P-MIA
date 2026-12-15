@@ -1,0 +1,52 @@
+Wandb: PROJECT 'pycd-kscd', RUN 'misunderstood-sky-9'
+[Unlearning] 正在划分用户数据集...
+数据划分完成：
+总用户数: 4209
+成员集: 3579；test_nm_train: 210；test_nm_eval: 210；test_forget: 210
+Training config: model=kscd, dataset=math1, device=cpu, fold=0
+Wandb tracking: enabled, project=pycd-kscd, run=misunderstood-sky-9
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_expect_nm_forget.csv 加载 10918 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_train.csv 加载 643 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_forget.csv 加载 639 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_eval.csv 加载 647 条记录。
+record hyperparams to wandb: dataset, fold, seed, model_name, emb_dim, lr, batch_size, epochs
+Model save to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_111139/model.pth
+Train: 100%|██████████████████████████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1574.47it/s]
+Eval: 100%|█████████████████████████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 4246.98it/s]
+[Epoch 1] Train Loss: 0.5974, Val Metric: 0.7427742398226433
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_111139/model.pth
+Train:  52%|███████████████████████████████████████                                    | 590/1134 [00:00<00:00, 1549.80it/s]
+Traceback (most recent call last):
+  File "example_kscd.py", line 59, in <module>
+    main(params1)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_train_test.py", line 1015, in main
+    best_valid_auc, best_epoch = trainer.fit(
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_utils.py", line 346, in fit
+    train_loss = self.trainer.train_epoch(train_loader, extra_inputs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/train/trainer.py", line 70, in train_epoch
+    preds = self.model(*batch[:-1])
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/models/kscd.py", line 85, in forward
+    stu_emb_expanded = stu_ability.unsqueeze(1).repeat(1, self.n_concepts, 1)
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "example_kscd.py", line 59, in <module>
+    main(params1)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_train_test.py", line 1015, in main
+    best_valid_auc, best_epoch = trainer.fit(
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_utils.py", line 346, in fit
+    train_loss = self.trainer.train_epoch(train_loader, extra_inputs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/train/trainer.py", line 70, in train_epoch
+    preds = self.model(*batch[:-1])
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/models/kscd.py", line 85, in forward
+    stu_emb_expanded = stu_ability.unsqueeze(1).repeat(1, self.n_concepts, 1)
+KeyboardInterrupt

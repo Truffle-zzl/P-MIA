@@ -1,0 +1,99 @@
+Wandb: PROJECT 'pycd-neuralcdm', RUN 'pretty-cloud-4'
+[Unlearning] 正在划分用户数据集...
+数据划分完成：
+总用户数: 4209
+成员集: 3579；test_nm_train: 210；test_nm_eval: 210；test_forget: 210
+Training config: model=neuralcdm, dataset=math1, device=cpu, fold=0
+Wandb tracking: enabled, project=pycd-neuralcdm, run=pretty-cloud-4
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_expect_nm_forget.csv 加载 10918 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_train.csv 加载 643 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_forget.csv 加载 639 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_eval.csv 加载 647 条记录。
+record hyperparams to wandb: dataset, fold, seed, model_name, hidden_dims1, hidden_dims2, dropout1, dropout2, lr, batch_size, epochs, hidden_dims, dropout
+Model save to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1190.54it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2546.60it/s]
+[Epoch 1] Train Loss: 4.9203, Val Metric: 0.5259947141776109
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1185.43it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2600.37it/s]
+[Epoch 2] Train Loss: 0.6881, Val Metric: 0.6268730530733242
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1200.94it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2374.50it/s]
+[Epoch 3] Train Loss: 0.6884, Val Metric: 0.6779267824411166
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1235.95it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2535.57it/s]
+[Epoch 4] Train Loss: 0.6849, Val Metric: 0.7264006317604527
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1194.77it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2535.53it/s]
+[Epoch 5] Train Loss: 0.6553, Val Metric: 0.7279821813972929
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1216.54it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2614.79it/s]
+[Epoch 6] Train Loss: 0.6200, Val Metric: 0.7299525105407911
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1210.56it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2463.87it/s]
+[Epoch 7] Train Loss: 0.6044, Val Metric: 0.7337099962700950
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1212.37it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2362.68it/s]
+[Epoch 8] Train Loss: 0.5901, Val Metric: 0.7369812952638202
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1189.80it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2510.99it/s]
+[Epoch 9] Train Loss: 0.5742, Val Metric: 0.7387673276318002
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1179.79it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2380.91it/s]
+[Epoch 10] Train Loss: 0.5573, Val Metric: 0.7393393296613882
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1170.89it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2605.94it/s]
+[Epoch 11] Train Loss: 0.5459, Val Metric: 0.7396595068980757
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1173.73it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2293.69it/s]
+[Epoch 12] Train Loss: 0.5334, Val Metric: 0.7395991738747766
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1191.32it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2516.78it/s]
+[Epoch 13] Train Loss: 0.5212, Val Metric: 0.7387347502974806
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1191.55it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2350.48it/s]
+[Epoch 14] Train Loss: 0.5091, Val Metric: 0.7380499017808360
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1094.87it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2486.46it/s]
+[Epoch 15] Train Loss: 0.5030, Val Metric: 0.7371763095826078
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1154.02it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2406.51it/s]
+[Epoch 16] Train Loss: 0.4957, Val Metric: 0.7361498987079740
+  → Early stopping at epoch 16
+Model saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/model.pth
+Evaluating fold 0 on test set...
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 171/171 [00:00<00:00, 2509.65it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 171/171 [00:00<00:00, 2404.82it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 171/171 [00:00<00:00, 2568.26it/s]
+Fold 0 Test AUC: 0.7789, Test Accuracy: 0.7002, Test RMSE: 0.4386
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/test_predictions_with_states.txt
+
+-------------------- 为MIA攻击生成预测文件 --------------------
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/test_predictions.txt
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/test_predictions_with_states.txt
+[INFO] Copied base predictions to Pred_Origin_M.txt
+[INFO] Copied advanced predictions to Pred_Origin_M_with_states.txt
+[MIA Data Gen] Generating for NM-Train set...
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/pred_origin_nm_train/test_predictions.txt
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/pred_origin_nm_train/test_predictions_with_states.txt
+[MIA Data Gen] Generating for Forget set...
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/pred_origin_forget/test_predictions.txt
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/pred_origin_forget/test_predictions_with_states.txt
+[MIA Data Gen] Generating for NM-Eval set...
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/pred_origin_nm_eval/test_predictions.txt
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/pred_origin_nm_eval/test_predictions_with_states.txt
+model file size: 328252 bytes, save success
+Removed file: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112323/test_predictions_with_states.txt

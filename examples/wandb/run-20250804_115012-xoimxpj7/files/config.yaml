@@ -1,0 +1,44 @@
+_wandb:
+    value:
+        cli_version: 0.19.11
+        m: []
+        python_version: 3.8.20
+        t:
+            "1":
+                - 1
+                - 5
+                - 53
+                - 55
+                - 76
+            "2":
+                - 1
+                - 5
+                - 53
+                - 55
+                - 76
+            "3":
+                - 2
+                - 23
+                - 55
+            "4": 3.8.20
+            "5": 0.19.11
+            "8":
+                - 5
+            "12": 0.19.11
+            "13": darwin-arm64
+batch_size:
+    value: 32
+dataset:
+    value: math1
+emb_dim:
+    value: 30
+epochs:
+    value: 30
+fold:
+    value: 0
+lr:
+    value: 0.005
+model_name:
+    value: kscd
+seed:
+    value: 3407

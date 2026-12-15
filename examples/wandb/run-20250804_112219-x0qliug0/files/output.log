@@ -1,0 +1,56 @@
+Wandb: PROJECT 'pycd-neuralcdm', RUN 'dainty-tree-3'
+[Unlearning] 正在划分用户数据集...
+数据划分完成：
+总用户数: 4209
+成员集: 3579；test_nm_train: 210；test_nm_eval: 210；test_forget: 210
+Training config: model=neuralcdm, dataset=math1, device=cpu, fold=0
+Wandb tracking: enabled, project=pycd-neuralcdm, run=dainty-tree-3
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_expect_nm_forget.csv 加载 10918 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_train.csv 加载 643 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_forget.csv 加载 639 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_eval.csv 加载 647 条记录。
+record hyperparams to wandb: dataset, fold, seed, model_name, hidden_dims1, hidden_dims2, dropout1, dropout2, lr, batch_size, epochs, hidden_dims, dropout
+Model save to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112222/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1154.63it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2517.81it/s]
+[Epoch 1] Train Loss: 4.9203, Val Metric: 0.5259947141776109
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112222/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 1214.86it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2579.33it/s]
+[Epoch 2] Train Loss: 0.6881, Val Metric: 0.6268730530733242
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/neuralcdm/original/neuralcdm_math1_64_0.5-0.05_30_0_128-256_0.001_0_3407_20250804_112222/model.pth
+Train:  49%|██████████████████████████████████████████████                                                 | 275/567 [00:00<00:00, 1101.74it/s]
+Traceback (most recent call last):
+  File "example_neuralcdm.py", line 62, in <module>
+    main(params1)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_train_test.py", line 871, in main
+    best_valid_auc, best_epoch = trainer.fit(
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_utils.py", line 346, in fit
+    train_loss = self.trainer.train_epoch(train_loader, extra_inputs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/train/trainer.py", line 72, in train_epoch
+    loss.backward()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/_tensor.py", line 521, in backward
+    torch.autograd.backward(
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/autograd/__init__.py", line 289, in backward
+    _engine_run_backward(
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/autograd/graph.py", line 769, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "example_neuralcdm.py", line 62, in <module>
+    main(params1)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_train_test.py", line 871, in main
+    best_valid_auc, best_epoch = trainer.fit(
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_utils.py", line 346, in fit
+    train_loss = self.trainer.train_epoch(train_loader, extra_inputs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/train/trainer.py", line 72, in train_epoch
+    loss.backward()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/_tensor.py", line 521, in backward
+    torch.autograd.backward(
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/autograd/__init__.py", line 289, in backward
+    _engine_run_backward(
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/autograd/graph.py", line 769, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+KeyboardInterrupt

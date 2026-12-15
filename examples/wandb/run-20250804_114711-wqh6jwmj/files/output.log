@@ -1,0 +1,68 @@
+Wandb: PROJECT 'pycd-kancd', RUN 'lemon-universe-77'
+[Unlearning] 正在划分用户数据集...
+数据划分完成：
+总用户数: 4209
+成员集: 3579；test_nm_train: 210；test_nm_eval: 210；test_forget: 210
+Training config: model=kancd, dataset=math1, device=cpu, fold=0
+Wandb tracking: enabled, project=pycd-kancd, run=lemon-universe-77
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_expect_nm_forget.csv 加载 10918 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_train.csv 加载 643 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_forget.csv 加载 639 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_eval.csv 加载 647 条记录。
+record hyperparams to wandb: dataset, fold, seed, model_name, hidden_dims1, hidden_dims2, dropout1, dropout2, emb_dim, lr, batch_size, epochs, hidden_dims, dropout, mf_type
+Model save to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kancd/original/kancd_math1_64_0.3-0.5_15_30_0_256-256_0.001_ncf1_0_3407_20250804_114715/model.pth
+Train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 862.61it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2024.23it/s]
+[Epoch 1] Train Loss: 0.6214, Val Metric: 0.7387428696484420
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kancd/original/kancd_math1_64_0.3-0.5_15_30_0_256-256_0.001_ncf1_0_3407_20250804_114715/model.pth
+Train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 567/567 [00:00<00:00, 908.31it/s]
+Eval: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 141/141 [00:00<00:00, 2037.49it/s]
+[Epoch 2] Train Loss: 0.5610, Val Metric: 0.7385344896288407
+Train:  62%|███████████████████████████████████████████████████████████▌                                    | 352/567 [00:00<00:00, 875.27it/s]
+Traceback (most recent call last):
+  File "example_kancd.py", line 61, in <module>
+    main(params1)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_train_test.py", line 845, in main
+    best_valid_auc, best_epoch = trainer.fit(
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_utils.py", line 346, in fit
+    train_loss = self.trainer.train_epoch(train_loader, extra_inputs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/train/trainer.py", line 70, in train_epoch
+    preds = self.model(*batch[:-1])
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/models/kancd.py", line 91, in forward
+    k_difficulty = torch.sigmoid(self.k_diff_full(torch.cat((exer_emb_expanded, knowledge_emb_expanded), dim=-1))).view(batch, -1)
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "example_kancd.py", line 61, in <module>
+    main(params1)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_train_test.py", line 845, in main
+    best_valid_auc, best_epoch = trainer.fit(
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/wandb_utils.py", line 346, in fit
+    train_loss = self.trainer.train_epoch(train_loader, extra_inputs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/train/trainer.py", line 70, in train_epoch
+    preds = self.model(*batch[:-1])
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/pycd/models/kancd.py", line 91, in forward
+    k_difficulty = torch.sigmoid(self.k_diff_full(torch.cat((exer_emb_expanded, knowledge_emb_expanded), dim=-1))).view(batch, -1)
+KeyboardInterrupt
+Error in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/wandb/sdk/lib/service_connection.py", line 94, in teardown_atexit
+    conn.teardown(hooks.exit_code)
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/wandb/sdk/lib/service_connection.py", line 226, in teardown
+    self._router.join()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/site-packages/wandb/sdk/interface/router.py", line 75, in join
+    self._thread.join()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/threading.py", line 1011, in join
+    self._wait_for_tstate_lock()
+  File "/opt/anaconda3/envs/pycd/lib/python3.8/threading.py", line 1027, in _wait_for_tstate_lock
+    elif lock.acquire(block, timeout):
+KeyboardInterrupt

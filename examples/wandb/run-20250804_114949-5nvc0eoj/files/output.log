@@ -1,0 +1,70 @@
+Wandb: PROJECT 'pycd-kscd', RUN 'happy-elevator-13'
+[Unlearning] 正在划分用户数据集...
+数据划分完成：
+总用户数: 4209
+成员集: 3579；test_nm_train: 210；test_nm_eval: 210；test_forget: 210
+Training config: model=kscd, dataset=math1, device=cpu, fold=0
+Wandb tracking: enabled, project=pycd-kscd, run=happy-elevator-13
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/train_valid_original.csv 加载 45278 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_expect_nm_forget.csv 加载 10918 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_train.csv 加载 643 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_forget.csv 加载 639 条记录。
+[Dataset] 已从文件 /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/data/math1/test_nm_eval.csv 加载 647 条记录。
+record hyperparams to wandb: dataset, fold, seed, model_name, emb_dim, lr, batch_size, epochs
+Model save to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_114952/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1554.57it/s]
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 3970.65it/s]
+[Epoch 1] Train Loss: 0.5974, Val Metric: 0.7427742398226433
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_114952/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1622.71it/s]
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 4150.60it/s]
+[Epoch 2] Train Loss: 0.5458, Val Metric: 0.7446353199761266
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_114952/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1600.44it/s]
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 4080.36it/s]
+[Epoch 3] Train Loss: 0.5293, Val Metric: 0.7439793763489053
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1645.01it/s]
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 3923.38it/s]
+[Epoch 4] Train Loss: 0.5210, Val Metric: 0.7466637087246549
+  → Saved best model to /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_114952/model.pth
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1504.97it/s]
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 4014.93it/s]
+[Epoch 5] Train Loss: 0.5172, Val Metric: 0.7388416759039897
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1623.44it/s]
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 4073.26it/s]
+[Epoch 6] Train Loss: 0.5038, Val Metric: 0.7439037539631802
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1608.41it/s]
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 4036.48it/s]
+[Epoch 7] Train Loss: 0.5025, Val Metric: 0.7446965773563043
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1617.29it/s]
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 3935.02it/s]
+[Epoch 8] Train Loss: 0.5008, Val Metric: 0.7429771736314461
+Train: 100%|███████████████████████████████████████████████████████████████████████████████████| 1134/1134 [00:00<00:00, 1599.79it/s]
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 282/282 [00:00<00:00, 3986.71it/s]
+[Epoch 9] Train Loss: 0.4989, Val Metric: 0.7368387444435534
+  → Early stopping at epoch 9
+Model saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_114952/model.pth
+Evaluating fold 0 on test set...
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 342/342 [00:00<00:00, 4077.94it/s]
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 342/342 [00:00<00:00, 4073.08it/s]
+Eval: 100%|██████████████████████████████████████████████████████████████████████████████████████| 342/342 [00:00<00:00, 4107.96it/s]
+Fold 0 Test AUC: 0.7869, Test Accuracy: 0.7131, Test RMSE: 0.4317
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_114952/test_predictions_with_states.txt
+
+-------------------- 为MIA攻击生成预测文件 --------------------
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_114952/test_predictions.txt
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_114952/test_predictions_with_states.txt
+[INFO] Copied base predictions to Pred_Origin_M.txt
+[INFO] Copied advanced predictions to Pred_Origin_M_with_states.txt
+[MIA Data Gen] Generating for NM-Train set...
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/pred_origin_nm_train/test_predictions.txt
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/pred_origin_nm_train/test_predictions_with_states.txt
+[MIA Data Gen] Generating for Forget set...
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/pred_origin_forget/test_predictions.txt
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/pred_origin_forget/test_predictions_with_states.txt
+[MIA Data Gen] Generating for NM-Eval set...
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/pred_origin_nm_eval/test_predictions.txt
+Test predictions saved to: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/pred_origin_nm_eval/test_predictions_with_states.txt
+model file size: 515765 bytes, save success
+Removed file: /Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_114952/test_predictions_with_states.txt

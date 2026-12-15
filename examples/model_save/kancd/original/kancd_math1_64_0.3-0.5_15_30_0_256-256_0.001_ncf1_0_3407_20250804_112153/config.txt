@@ -1,0 +1,11 @@
+Experiment Configuration:
+Model: kancd
+Dataset: math1
+hidden_dims: (256, 256)
+dropout: (0.3, 0.5)
+emb_dim: 15
+mf_type: ncf1
+lr: 0.001
+batch_size: 64
+epochs: 30
+fold: 0

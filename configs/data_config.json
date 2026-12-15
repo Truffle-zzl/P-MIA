@@ -1,0 +1,65 @@
+{
+    "frcsub": {
+        "data_path": "../data/frcsub",
+        "num_users": 536,
+        "num_questions": 20,
+        "num_concepts": 8,
+        "num_interactions": 10720,
+        "train_valid_file": "train_valid.csv",
+        "test_file": "test.csv",
+        "q_matrix_file": "q_matrix.csv",
+        "id_mapping_file": "id_mapping.json",
+        "min_seq_len": 15,
+        "split_mode": 1,
+        "time_info": 0,
+        "folds": [
+            0,
+            1,
+            2,
+            3,
+            4
+        ]
+    },
+    "math1": {
+        "data_path": "../data/math1",
+        "num_users": 4209,
+        "num_questions": 15,
+        "num_concepts": 11,
+        "num_interactions": 63135,
+        "train_valid_file": "train_valid.csv",
+        "test_file": "test.csv",
+        "q_matrix_file": "q_matrix.csv",
+        "id_mapping_file": "id_mapping.json",
+        "min_seq_len": 15,
+        "split_mode": 1,
+        "time_info": 0,
+        "folds": [
+            0,
+            1,
+            2,
+            3,
+            4
+        ]
+    },
+    "math2": {
+        "data_path": "../data/math2",
+        "num_users": 3911,
+        "num_questions": 16,
+        "num_concepts": 16,
+        "num_interactions": 62576,
+        "train_valid_file": "train_valid.csv",
+        "test_file": "test.csv",
+        "q_matrix_file": "q_matrix.csv",
+        "id_mapping_file": "id_mapping.json",
+        "min_seq_len": 15,
+        "split_mode": 1,
+        "time_info": 0,
+        "folds": [
+            0,
+            1,
+            2,
+            3,
+            4
+        ]
+    }
+}

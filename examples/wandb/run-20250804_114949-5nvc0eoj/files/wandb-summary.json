@@ -1,0 +1,1 @@
+{"_wandb":{"runtime":10},"test_auc":0.7868826077728388,"epoch":9,"_timestamp":1.7542794001630561e+09,"test_acc":0.7131342736764975,"test_rmse":0.4316591936264701,"ckpt_path":"/Users/ioiith/Desktop/Unlearning_未整理版本/PYCD/examples/model_save/kscd/original/kscd_math1_32_30_30_0_0.005_0_3407_20250804_114952/model.pth","_runtime":10.931659,"_step":9}
